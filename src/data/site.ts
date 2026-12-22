@@ -53,7 +53,8 @@ export const testimonials = {
   },
 };
 
-export const services = ['Custom workouts', 'Nutrition guidance', 'Access to Dylan', 'Accountability'];
+// TODO: confirm with Dylan that "24/7 Access" is accurate before launch.
+export const services = ['Custom workouts', 'Nutrition guidance', '24/7 Access', 'Accountability'];
 
 // TODO: example content for the phone in "What we offer". Confirm with Dylan that it
 // matches what clients really see in the app they use before launch.

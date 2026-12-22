@@ -1,12 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { home } from '../data/site';
 ---
 
 <Layout title="Page not found | Dylan Holvey Fitness" noindex>
   <section>
     <h1>Page not found</h1>
     <p>This page doesn't exist or has moved.</p>
-    <a class="btn btn-outline" href="/">Go to the home page</a>
+    <a class="btn btn-outline" href={home}>Go to the home page</a>
   </section>
 </Layout>
 

@@ -1,6 +1,9 @@
 // Everything that is likely to change lives here: links, copy lists, placeholders.
 // An empty string means "not available yet"; the page leaves that link out.
 
+// The home page's path: '/' normally, '/dhf/' on GitHub Pages. Start local links with it.
+export const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
 const currentSite = 'https://dylanholveyfitness.com';
 
 export const site = {
@@ -12,7 +15,7 @@ export const site = {
   applyUrl: 'https://forms.gle/Nq1dDDrATAUWHgzM9',
 
   // These pages haven't been redesigned yet, so they point at the current site.
-  // Switch each one to a local path ('/about/') when its new page exists.
+  // Switch each one to a local path (`${home}about/`) when its new page exists.
   coachingUrl: `${currentSite}/online-coaching/`,
   aboutUrl: `${currentSite}/about-me/`,
   blogUrl: `${currentSite}/blog/`,
@@ -31,8 +34,8 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'Coaching', href: '/#services' },
-  { label: 'Testimonials', href: '/#testimonials' },
+  { label: 'Coaching', href: `${home}#services` },
+  { label: 'Testimonials', href: `${home}#testimonials` },
   { label: 'About', href: site.aboutUrl },
   { label: 'Blog', href: site.blogUrl },
 ];

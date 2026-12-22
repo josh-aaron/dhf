@@ -1,0 +1,57 @@
+---
+import { nav, site } from '../data/site';
+---
+
+<footer>
+  <div class="inner">
+    <span class="logo">{site.name}</span>
+    <div class="links">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      {site.instagramUrl && <a href={site.instagramUrl}>Instagram</a>}
+      <span>© {new Date().getFullYear()}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding: 40px var(--gutter);
+    background: var(--navy-deep);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 24px;
+    max-width: 1264px;
+    margin: 0 auto;
+    font-size: 14px;
+    color: #8796ad;
+  }
+
+  .logo {
+    font-family: var(--display);
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 24px;
+  }
+
+  a {
+    padding: 12px 0;
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+
+  a:hover {
+    color: var(--text);
+  }
+</style>

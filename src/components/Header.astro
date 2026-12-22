@@ -1,0 +1,232 @@
+---
+import { nav, site } from '../data/site';
+---
+
+<header class="site-header" data-header>
+  <div class="bar">
+    <a class="logo" href="/">{site.name}</a>
+    <nav class="links" aria-label="Main">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <a class="btn btn-volt apply" href={site.applyUrl}>Apply</a>
+    <button
+      class="menu-button"
+      type="button"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-button
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="panel" id="mobile-menu">
+    <nav aria-label="Mobile">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const button = header.querySelector<HTMLButtonElement>('[data-menu-button]')!;
+
+  const setOpen = (open: boolean) => {
+    header.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+  };
+  const isOpen = () => header.classList.contains('is-open');
+
+  button.addEventListener('click', () => setOpen(!isOpen()));
+  header.querySelector('.panel')!.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  document.addEventListener('click', (event) => {
+    if (isOpen() && !header.contains(event.target as Node)) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !isOpen()) return;
+    setOpen(false);
+    button.focus();
+  });
+
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    z-index: 10;
+    top: 16px;
+    left: 32px;
+    right: 32px;
+    max-width: 1376px;
+    margin: 0 auto;
+    border-radius: 14px;
+    background: rgba(15, 26, 43, 0.38);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    transition: background-color 0.3s;
+  }
+
+  .site-header.is-scrolled {
+    background: rgba(15, 26, 43, 0.8);
+  }
+
+  .site-header.is-open {
+    background: rgba(15, 26, 43, 0.94);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    min-height: 68px;
+    padding: 0 14px 0 28px;
+  }
+
+  .logo {
+    margin-right: auto;
+    font-family: var(--display);
+    font-size: 26px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .links {
+    display: flex;
+    gap: 32px;
+    margin-right: 32px;
+    font-size: 15px;
+    color: var(--text-soft);
+  }
+
+  .links a {
+    padding: 12px 0;
+    transition: color 0.2s;
+  }
+
+  .links a:hover {
+    color: var(--text);
+  }
+
+  .apply {
+    height: 44px;
+    padding: 0 20px;
+    font-size: 15px;
+  }
+
+  .menu-button {
+    display: none;
+    position: relative;
+    width: 44px;
+    height: 44px;
+    margin-left: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .menu-button span {
+    position: absolute;
+    left: 13px;
+    top: 21px;
+    width: 18px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--text);
+    transition:
+      transform 0.25s var(--ease),
+      opacity 0.15s;
+  }
+
+  .menu-button span:nth-child(1) {
+    transform: translateY(-5px);
+  }
+
+  .menu-button span:nth-child(3) {
+    transform: translateY(5px);
+  }
+
+  .is-open .menu-button span:nth-child(1) {
+    transform: rotate(45deg);
+  }
+
+  .is-open .menu-button span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .is-open .menu-button span:nth-child(3) {
+    transform: rotate(-45deg);
+  }
+
+  .panel {
+    display: none;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.3s var(--ease),
+      visibility 0.3s;
+  }
+
+  .panel nav {
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 18px;
+  }
+
+  .panel a {
+    display: block;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .is-open .panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  @media (max-width: 860px) {
+    .site-header {
+      top: 12px;
+      left: 12px;
+      right: 12px;
+    }
+
+    .bar {
+      min-height: 60px;
+      padding: 0 8px 0 18px;
+    }
+
+    .logo {
+      font-size: 22px;
+    }
+
+    .links {
+      display: none;
+    }
+
+    .menu-button {
+      display: block;
+    }
+
+    .panel {
+      display: grid;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .logo {
+      font-size: 19px;
+    }
+
+    .apply {
+      padding: 0 14px;
+    }
+  }
+</style>

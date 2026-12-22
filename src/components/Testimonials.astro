@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import photo from '../assets/dylan-standing.jpg';
+import photo from '../assets/dylan-crossed.jpg';
 import { site, testimonials } from '../data/site';
 
 const { clientCount, featured, short } = testimonials;
@@ -11,7 +11,7 @@ const { clientCount, featured, short } = testimonials;
     <div class="photo-inner" data-parallax="-0.06" data-parallax-center>
       <Image
         src={photo}
-        alt="Dylan Holvey holding a pair of dumbbells"
+        alt="Dylan Holvey with arms crossed"
         widths={[480, 800, 1200]}
         sizes="(max-width: 860px) 400px, 580px"
         format="webp"

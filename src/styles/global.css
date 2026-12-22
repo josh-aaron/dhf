@@ -92,8 +92,12 @@ a {
   font-weight: 600;
 }
 
-/* Buttons and links */
+/* Buttons. Each style sets its own surface; hover fades in a brighter one
+   (::before), lifts the button slightly and passes one soft sheen (::after). */
 .btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -101,41 +105,98 @@ a {
   height: 48px;
   padding: 0 24px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   font: 600 16px/1 var(--body);
+  letter-spacing: 0.005em;
   white-space: nowrap;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--surface);
+  box-shadow: var(--edge), var(--shadow);
   transition:
-    background-color 0.2s,
-    box-shadow 0.2s,
-    transform 0.2s var(--ease);
+    box-shadow 0.35s var(--ease),
+    transform 0.35s var(--ease);
+}
+
+.btn::before,
+.btn::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.btn::before {
+  inset: 0;
+  border-radius: inherit;
+  background: var(--surface-hover);
+  box-shadow: var(--edge);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+
+.btn::after {
+  inset: 0 auto 0 0;
+  width: 45%;
+  background: linear-gradient(to right, transparent, var(--sheen), transparent);
+  transform: translateX(-130%) skewX(-16deg);
 }
 
 .btn:active {
-  transform: scale(0.98);
+  transform: scale(0.975);
+  transition-duration: 0.1s;
 }
 
 .btn-volt {
-  background: var(--volt);
+  --surface: linear-gradient(to bottom, #d9ff50, var(--volt) 50%, #cdf730);
+  --surface-hover: linear-gradient(to bottom, #e4ff7c, #ddff5c 50%, #d6fd44);
+  --edge: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(15, 26, 43, 0.16);
+  --shadow: 0 1px 2px rgba(4, 9, 18, 0.4), 0 8px 20px -10px rgba(4, 9, 18, 0.8);
+  --shadow-hover: 0 2px 4px rgba(4, 9, 18, 0.4), 0 14px 28px -12px rgba(212, 255, 58, 0.28);
+  --sheen: rgba(255, 255, 255, 0.55);
   color: var(--navy);
 }
 
 .btn-outline {
-  box-shadow: inset 0 0 0 2px var(--line-strong);
+  --surface: linear-gradient(to bottom, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  --surface-hover: linear-gradient(to bottom, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+  --edge: inset 0 0 0 1px rgba(150, 178, 216, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --shadow: 0 8px 20px -12px rgba(4, 9, 18, 0.8);
+  --shadow-hover: 0 14px 28px -14px rgba(4, 9, 18, 0.95);
+  --sheen: rgba(255, 255, 255, 0.1);
+}
+
+.btn-navy {
+  --surface: linear-gradient(to bottom, #1d304d, var(--navy));
+  --surface-hover: linear-gradient(to bottom, #2a4369, #182a45);
+  --edge: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --shadow: 0 1px 2px rgba(15, 26, 43, 0.3), 0 8px 18px -10px rgba(15, 26, 43, 0.6);
+  --shadow-hover: 0 2px 4px rgba(15, 26, 43, 0.25), 0 14px 26px -12px rgba(15, 26, 43, 0.7);
+  --sheen: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
 }
 
 .arrow {
-  transition: transform 0.25s var(--ease);
+  transition: transform 0.35s var(--ease);
 }
 
 @media (hover: hover) {
-  .btn-volt:hover {
-    background: #e2ff7a;
+  .btn:hover {
+    box-shadow: var(--edge), var(--shadow-hover);
   }
 
-  .btn-outline:hover {
-    background: rgba(255, 255, 255, 0.06);
-    box-shadow: inset 0 0 0 2px #6d89b0;
+  .btn:hover:not(:active) {
+    transform: translateY(-2px);
+  }
+
+  .btn:hover::before {
+    opacity: 1;
+  }
+
+  /* Transition only on the way in, so the sheen never sweeps backwards. */
+  .btn:hover::after {
+    transform: translateX(330%) skewX(-16deg);
+    transition: transform 0.8s ease-in-out;
   }
 
   a:hover > .arrow {

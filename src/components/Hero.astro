@@ -15,7 +15,16 @@ const Followers = site.instagramUrl ? 'a' : 'p';
 <section class="hero" id="top">
   <div class="media">
     <div class="layer" data-parallax="0.3">
-      <Image src={background} alt="" {widths} {sizes} format="webp" quality={88} loading="eager" />
+      <Image
+        src={background}
+        alt=""
+        {widths}
+        {sizes}
+        format="webp"
+        quality={84}
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
     <div class="layer portrait" data-parallax="0.12">
       <Image

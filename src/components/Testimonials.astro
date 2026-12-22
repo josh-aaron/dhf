@@ -139,6 +139,12 @@ const { clientCount, featured, short } = testimonials;
   }
 
   @media (max-width: 1100px) {
+    /* The photo is wider than its column here, so fade the column's edges too. */
+    .photo-inner {
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    }
+
     .copy {
       padding-right: 40px;
     }

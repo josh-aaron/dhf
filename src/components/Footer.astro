@@ -8,7 +8,7 @@ import { nav, site } from '../data/site';
     <div class="links">
       {nav.map((item) => <a href={item.href}>{item.label}</a>)}
       {site.instagramUrl && <a href={site.instagramUrl}>Instagram</a>}
-      <span>© {new Date().getFullYear()}</span>
+      <span>&copy; {new Date().getFullYear()}</span>
     </div>
   </div>
 </footer>

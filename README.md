@@ -26,7 +26,7 @@ npm run build    # production build in dist/
 All of these are in `src/data/site.ts`:
 
 - [ ] Real client quotes, names, results and the client count (anything in `[brackets]`)
-- [ ] `phone`: example screens in "What we offer". Confirm with Dylan that they match what clients really get
+- [ ] `phone`: example screens in "The tools you need to succeed". Confirm with Dylan that they match what clients really get
 - [ ] `signupAction`: form endpoint from Dylan's email tool. Until it is set, the form tells visitors nothing was sent
 - [ ] `instagramUrl`: Dylan's profile link
 - [ ] `testimonialsUrl`: once the Testimonials page exists, this turns on "Read more client stories"

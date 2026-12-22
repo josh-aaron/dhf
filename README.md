@@ -14,6 +14,10 @@ npm run build    # production build in dist/
 
 `dist/` can be hosted on any static host (Cloudflare Pages, Netlify and so on).
 
+## Test site
+
+Every push to `main` is built and put on GitHub Pages at <https://josh-aaron.github.io/dhf/> (`.github/workflows/pages.yml`). Search engines are asked not to list any address except dylanholveyfitness.com.
+
 ## Where things are
 
 - `src/data/site.ts`: links, testimonials, services copy and every placeholder

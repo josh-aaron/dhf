@@ -1,10 +1,10 @@
 ---
-import { nav, site } from '../data/site';
+import { home, nav, site } from '../data/site';
 ---
 
 <header class="site-header" data-header>
   <div class="bar">
-    <a class="logo" href="/">{site.name}</a>
+    <a class="logo" href={home}>{site.name}</a>
     <nav class="links" aria-label="Main">
       {nav.map((item) => <a href={item.href}>{item.label}</a>)}
     </nav>

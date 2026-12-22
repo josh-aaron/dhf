@@ -1,13 +1,14 @@
 ---
 import { Image } from 'astro:assets';
-import background from '../assets/hero-bg.jpg';
-import dylan from '../assets/hero-dylan.webp';
+import background from '../assets/hero-backdrop.jpg';
+import dylan from '../assets/hero-dumbbells.webp';
 import { site } from '../data/site';
 
-// Both layers share one 16:9 frame so they line up at every size. The frame is
-// always at least 960px wide on phones and 1600px on desktop (see .layer img).
+// Both layers are 16:9 frames aligned to the top right. The background covers the
+// hero; Dylan's layer always fits its full height, so his arms are never cropped.
+// The frame is at least 832px wide on phones and 1210px on desktop.
 const widths = [960, 1440, 1920, 2560];
-const sizes = '(max-width: 760px) 960px, (max-width: 1100px) 1140px, max(100vw, 1600px)';
+const sizes = '(max-width: 760px) 860px, (max-width: 1000px) 1180px, max(114vw, 1210px)';
 
 const Followers = site.instagramUrl ? 'a' : 'p';
 ---
@@ -15,12 +16,21 @@ const Followers = site.instagramUrl ? 'a' : 'p';
 <section class="hero" id="top">
   <div class="media">
     <div class="layer" data-parallax="0.3">
-      <Image src={background} alt="" {widths} {sizes} format="webp" quality={88} loading="eager" />
+      <Image
+        src={background}
+        alt=""
+        {widths}
+        {sizes}
+        format="webp"
+        quality={84}
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
     <div class="layer portrait" data-parallax="0.12">
       <Image
         src={dylan}
-        alt="Dylan Holvey smiling with arms crossed"
+        alt="Dylan Holvey smiling in a sleeveless training top"
         {widths}
         {sizes}
         format="webp"
@@ -36,7 +46,7 @@ const Followers = site.instagramUrl ? 'a' : 'p';
     <p class="lead">{site.description}</p>
     <div class="actions">
       <a class="btn btn-volt" href={site.applyUrl}>Apply for coaching</a>
-      <a class="btn btn-outline" href="#guide">Get your free workout</a>
+      <a class="btn btn-outline" href="#guide">Get two free workouts</a>
     </div>
     <Followers class="followers" href={site.instagramUrl || undefined}>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -52,7 +62,8 @@ const Followers = site.instagramUrl ? 'a' : 'p';
 <style>
   .hero {
     position: relative;
-    height: clamp(680px, 100svh, 1080px);
+    /* Capped by width too, so the photo never grows into the copy. */
+    height: max(680px, min(100svh, 64vw));
     overflow: hidden;
   }
 
@@ -63,14 +74,6 @@ const Followers = site.instagramUrl ? 'a' : 'p';
   }
 
   /* Blend the photo's near-black bottom edge into the page navy. */
-  .media::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: 28%;
-    background: linear-gradient(to bottom, rgba(15, 26, 43, 0), var(--navy));
-  }
-
   .layer {
     position: absolute;
     inset: 0;
@@ -84,13 +87,25 @@ const Followers = site.instagramUrl ? 'a' : 'p';
     object-position: right top;
   }
 
+  /* Keeps Dylan's head clear of the menu bar. */
+  .portrait {
+    top: 12px;
+    bottom: -12px;
+  }
+
   .portrait :global(img) {
+    position: absolute;
+    top: 0;
+    /* On wider screens, bring Dylan in from the edge and closer to the copy. */
+    right: max(0px, calc((100vw - 1001px) * 0.22));
+    width: auto;
+    max-width: none;
     animation: portrait-in 1.1s var(--ease) both;
   }
 
   .copy {
     position: absolute;
-    left: max(60px, calc((100vw - 1376px) / 2 + 28px));
+    left: var(--page-edge);
     top: 54%;
     transform: translateY(-44%);
     max-width: 560px;
@@ -133,6 +148,7 @@ const Followers = site.instagramUrl ? 'a' : 'p';
     font-size: 24px;
     line-height: 1.45;
     color: var(--text-soft);
+    text-wrap: balance;
   }
 
   .actions {
@@ -170,7 +186,7 @@ const Followers = site.instagramUrl ? 'a' : 'p';
   }
 
   /* Tablets and phones: photo on top, copy below it. */
-  @media (max-width: 1100px) {
+  @media (max-width: 1000px) {
     .hero {
       height: auto;
       padding-bottom: 72px;
@@ -178,12 +194,16 @@ const Followers = site.instagramUrl ? 'a' : 'p';
 
     .media {
       inset: 0 0 auto;
-      height: 640px;
+      height: 680px;
     }
 
+    /* Blends the photo into the copy below it. */
     .media::after {
-      height: 56%;
-      background: linear-gradient(to bottom, rgba(15, 26, 43, 0), var(--navy) 85%);
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 11%;
+      background: linear-gradient(to bottom, rgba(15, 26, 43, 0), var(--navy));
     }
 
     .copy {
@@ -191,7 +211,7 @@ const Followers = site.instagramUrl ? 'a' : 'p';
       left: auto;
       top: auto;
       transform: none;
-      margin: 460px var(--gutter) 0;
+      margin: 664px var(--gutter) 0;
     }
   }
 
@@ -201,15 +221,20 @@ const Followers = site.instagramUrl ? 'a' : 'p';
     }
 
     .media {
-      height: 540px;
+      height: 500px;
     }
 
-    .layer :global(img) {
-      object-position: 86% top;
+    .portrait {
+      top: 32px;
+      bottom: 0;
+    }
+
+    .media::after {
+      height: 7%;
     }
 
     .copy {
-      margin: 376px var(--gutter) 0;
+      margin: 498px var(--gutter) 0;
       gap: 20px;
     }
 

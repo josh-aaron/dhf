@@ -16,7 +16,7 @@ npm run build    # production build in dist/
 
 ## Where things are
 
-- `src/data/site.ts`: links, testimonials, program copy and every placeholder
+- `src/data/site.ts`: links, testimonials, services copy and every placeholder
 - `src/components/`: one file per page section, with its own styles
 - `src/styles/global.css`: colors, fonts, buttons and the reveal animation
 - `src/scripts/motion.ts`: scroll reveals and parallax (off when a visitor prefers reduced motion)
@@ -26,6 +26,7 @@ npm run build    # production build in dist/
 All of these are in `src/data/site.ts`:
 
 - [ ] Real client quotes, names, results and the client count (anything in `[brackets]`)
+- [ ] `phone`: example screens in "The tools you need to succeed". Confirm with Dylan that they match what clients really get
 - [ ] `signupAction`: form endpoint from Dylan's email tool. Until it is set, the form tells visitors nothing was sent
 - [ ] `instagramUrl`: Dylan's profile link
 - [ ] `testimonialsUrl`: once the Testimonials page exists, this turns on "Read more client stories"

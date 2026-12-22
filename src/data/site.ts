@@ -6,7 +6,7 @@ const currentSite = 'https://dylanholveyfitness.com';
 export const site = {
   name: 'Dylan Holvey Fitness',
   description:
-    'Fitness and nutrition coaching tailored to your goals, built around your life.',
+    'Online fitness and nutrition coaching tailored to your goals, built around your life.',
 
   // Dylan's existing coaching application (Google Form).
   applyUrl: 'https://forms.gle/Nq1dDDrATAUWHgzM9',
@@ -31,7 +31,7 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'Coaching', href: '/#program' },
+  { label: 'Coaching', href: '/#services' },
   { label: 'Testimonials', href: '/#testimonials' },
   { label: 'About', href: site.aboutUrl },
   { label: 'Blog', href: site.blogUrl },
@@ -53,21 +53,53 @@ export const testimonials = {
   },
 };
 
-export const program = [
-  {
-    title: 'Custom workout program',
-    text: 'Built around your goals, schedule and equipment. Updated as you get stronger.',
+// TODO: confirm with Dylan that "24/7 Access" is accurate before launch.
+export const services = ['Custom workouts', 'Nutrition guidance', '24/7 Access', 'Accountability'];
+
+// TODO: example content for the phone in "The tools you need to succeed". Confirm with Dylan that it
+// matches what clients really see in the app they use before launch.
+export const phone = {
+  caption: 'Example client week',
+  workout: {
+    day: 'Monday',
+    title: 'Upper body',
+    done: 2,
+    exercises: [
+      ['Dumbbell bench press', '3 × 10'],
+      ['One-arm row', '3 × 10'],
+      ['Shoulder press', '3 × 12'],
+      ['Lateral raise', '3 × 15'],
+      ['Plank', '3 × 45 sec'],
+    ],
   },
-  {
-    title: 'Nutrition guidance',
-    text: 'Simple targets and habits that fit how you already eat, so it lasts.',
+  nutrition: {
+    day: 'Today',
+    title: 'Daily targets',
+    targets: [
+      { label: 'Protein', now: 110, goal: 150, unit: ' g' },
+      { label: 'Calories', now: 1450, goal: 2200, unit: '' },
+    ],
+    meals: [
+      ['Breakfast', 'Greek yogurt, oats, berries'],
+      ['Lunch', 'Chicken and rice bowl'],
+      ['Dinner', 'Salmon, potatoes, greens'],
+    ],
   },
-  {
-    title: 'Access to Dylan',
-    text: 'Message Dylan directly with questions about training, food or form.',
+  messages: [
+    { from: 'client', text: 'Squats feel off today. Should I swap them?' },
+    { from: 'dylan', text: 'Go with goblet squats instead. Same sets and reps.' },
+    { from: 'dylan', text: 'Send me a video of your first set.' },
+    { from: 'client', text: 'On it, thanks!' },
+  ],
+  checkIn: {
+    day: 'Week 4',
+    title: 'Check-in',
+    days: [true, false, true, true, false, true, false],
+    rows: [
+      ['Workouts', '4 of 4'],
+      ['Protein target', '6 of 7 days'],
+      ['Energy', 'Good'],
+    ],
+    next: 'Add 5 lb to your rows and keep protein where it is.',
   },
-  {
-    title: 'Accountability',
-    text: 'Weekly check-ins to review your progress and adjust the plan.',
-  },
-];
+};

@@ -1,0 +1,204 @@
+---
+import Phone from './Phone.astro';
+import { services, site } from '../data/site';
+---
+
+<section class="services" id="services" aria-labelledby="services-title">
+  <div class="inner">
+    <div class="copy" data-reveal>
+      <h2 id="services-title">The tools you need to succeed</h2>
+      <div class="tabs" role="tablist" aria-labelledby="services-title" data-tabs>
+        {
+          services.map((name, i) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={i === 0 ? 'true' : 'false'}
+              aria-controls={`service-panel-${i}`}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              {name}
+            </button>
+          ))
+        }
+      </div>
+      <a class="btn btn-navy" href={site.coachingUrl} aria-label="Learn more about online coaching">
+        Learn more<span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div data-reveal>
+      <Phone />
+    </div>
+  </div>
+</section>
+
+<script>
+  // Each service name shows its own screen on the phone. Arrow keys move between them.
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tabs] [role="tab"]')];
+
+  const select = (next: HTMLButtonElement) => {
+    for (const tab of tabs) {
+      const active = tab === next;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      document
+        .getElementById(tab.getAttribute('aria-controls')!)!
+        .toggleAttribute('data-active', active);
+    }
+  };
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (event) => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+</script>
+
+<style>
+  .services {
+    padding: 112px var(--page-edge);
+    background: #ffffff;
+    color: var(--navy);
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  h2,
+  button {
+    font-family: var(--display);
+    font-weight: 400;
+  }
+
+  h2 {
+    font-size: 92px;
+    line-height: 0.9;
+  }
+
+  .tabs {
+    display: flex;
+    flex-direction: column;
+    margin: 40px 0;
+  }
+
+  button {
+    position: relative;
+    padding: 10px 0 10px 24px;
+    border: 0;
+    background: none;
+    font-size: 40px;
+    line-height: 1;
+    text-align: left;
+    color: #6b7a90;
+    cursor: pointer;
+    transition: color 0.25s;
+  }
+
+  /* Track line, with the selected part drawn over it. */
+  button::before,
+  button::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #dde4ed;
+  }
+
+  button::after {
+    background: var(--navy);
+    transform: scaleY(0);
+    transition: transform 0.35s var(--ease);
+  }
+
+  button:hover,
+  button[aria-selected='true'] {
+    color: var(--navy);
+  }
+
+  button[aria-selected='true']::after {
+    transform: none;
+  }
+
+  button:focus-visible,
+  .btn:focus-visible {
+    outline-color: #2f5ea8;
+  }
+
+  @media (max-width: 1100px) {
+    h2 {
+      font-size: 76px;
+    }
+
+    button {
+      font-size: 34px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .services {
+      padding-block: 80px;
+    }
+
+    .inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    /* The button moves below the phone, so the names sit right above it. */
+    .copy {
+      display: contents;
+    }
+
+    h2 {
+      font-size: 72px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 16px;
+      margin: 0;
+    }
+
+    button {
+      padding: 14px 0 12px;
+      font-size: 24px;
+    }
+
+    button::before,
+    button::after {
+      top: auto;
+      width: auto;
+      right: 0;
+      height: 2px;
+    }
+
+    button::after {
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    .btn {
+      order: 1;
+      justify-self: start;
+    }
+  }
+</style>

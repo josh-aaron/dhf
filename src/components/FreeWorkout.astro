@@ -9,7 +9,7 @@ import { site } from '../data/site';
     <form method="post" action={site.signupAction || undefined} data-signup>
       <label for="email">Email address</label>
       <input id="email" name={site.signupEmailField} type="email" autocomplete="email" required />
-      <button class="btn" type="submit">Send it to me</button>
+      <button class="btn btn-navy" type="submit">Send it to me</button>
       <p class="status" role="status" data-status></p>
     </form>
   </div>
@@ -82,15 +82,6 @@ import { site } from '../data/site';
   input:focus-visible,
   .btn:focus-visible {
     outline-color: #2f5ea8;
-  }
-
-  .btn {
-    background: var(--navy);
-    color: #ffffff;
-  }
-
-  .btn:hover {
-    background: #1f3350;
   }
 
   .status {

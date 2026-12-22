@@ -6,7 +6,7 @@ const currentSite = 'https://dylanholveyfitness.com';
 export const site = {
   name: 'Dylan Holvey Fitness',
   description:
-    'Fitness and nutrition coaching tailored to your goals, built around your life.',
+    'Online fitness and nutrition coaching tailored to your goals and your life.',
 
   // Dylan's existing coaching application (Google Form).
   applyUrl: 'https://forms.gle/Nq1dDDrATAUWHgzM9',

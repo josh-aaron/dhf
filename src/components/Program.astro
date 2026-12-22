@@ -5,7 +5,7 @@ import { program, site } from '../data/site';
 <section class="program" id="program" aria-labelledby="program-title">
   <div>
     <div class="head" data-reveal>
-      <h2 class="section-title" id="program-title">Online coaching, built around you</h2>
+      <h2 id="program-title">Online coaching, built around you</h2>
       <div class="intro">
         <p>One plan for training and nutrition, with Dylan in your corner every week.</p>
         <a class="btn btn-outline" href={site.coachingUrl}>
@@ -28,7 +28,7 @@ import { program, site } from '../data/site';
 
 <style>
   .program {
-    padding: 112px var(--edge) 120px;
+    padding: 112px var(--page-edge) 120px;
   }
 
   .head,
@@ -41,6 +41,13 @@ import { program, site } from '../data/site';
   .head {
     align-items: end;
     margin-bottom: 64px;
+  }
+
+  h2 {
+    font-size: 60px;
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
   .intro {
@@ -105,6 +112,17 @@ import { program, site } from '../data/site';
     .head {
       align-items: start;
     }
+
+    h2 {
+      font-size: 44px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .head {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
   }
 
   @media (max-width: 760px) {
@@ -120,6 +138,10 @@ import { program, site } from '../data/site';
 
     .head {
       margin-bottom: 48px;
+    }
+
+    h2 {
+      font-size: 42px;
     }
 
     li {

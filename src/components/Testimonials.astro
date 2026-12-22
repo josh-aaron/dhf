@@ -107,9 +107,9 @@ const { clientCount, featured, short } = testimonials;
   }
 
   .featured blockquote {
-    font-size: 32px;
-    line-height: 1.3;
-    font-weight: 600;
+    font-size: 30px;
+    line-height: 1.35;
+    font-weight: 400;
   }
 
   .short {
@@ -173,6 +173,10 @@ const { clientCount, featured, short } = testimonials;
   }
 
   @media (max-width: 760px) {
+    .photo {
+      min-height: 380px;
+    }
+
     .copy {
       padding: 8px var(--gutter) 72px;
     }

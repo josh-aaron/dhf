@@ -1,13 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import background from '../assets/hero-bg.jpg';
-import dylan from '../assets/hero-dylan.webp';
+import background from '../assets/hero-backdrop.jpg';
+import dylan from '../assets/hero-dumbbells.webp';
 import { site } from '../data/site';
 
 // Both layers are 16:9 frames aligned to the top right. The background covers the
-// hero; Dylan's layer always fits its full height, so the dumbbells are never cropped.
-// The frame is
-// always at least 853px wide on phones and 1210px on desktop (see .layer img).
+// hero; Dylan's layer always fits its full height, so his arms are never cropped.
+// The frame is at least 832px wide on phones and 1210px on desktop.
 const widths = [960, 1440, 1920, 2560];
 const sizes = '(max-width: 760px) 860px, (max-width: 1000px) 1180px, max(114vw, 1210px)';
 
@@ -31,7 +30,7 @@ const Followers = site.instagramUrl ? 'a' : 'p';
     <div class="layer portrait" data-parallax="0.12">
       <Image
         src={dylan}
-        alt="Dylan Holvey smiling, holding a dumbbell in each hand"
+        alt="Dylan Holvey smiling in a sleeveless training top"
         {widths}
         {sizes}
         format="webp"

@@ -16,7 +16,7 @@ npm run build    # production build in dist/
 
 ## Where things are
 
-- `src/data/site.ts`: links, testimonials, program copy and every placeholder
+- `src/data/site.ts`: links, testimonials, services copy and every placeholder
 - `src/components/`: one file per page section, with its own styles
 - `src/styles/global.css`: colors, fonts, buttons and the reveal animation
 - `src/scripts/motion.ts`: scroll reveals and parallax (off when a visitor prefers reduced motion)

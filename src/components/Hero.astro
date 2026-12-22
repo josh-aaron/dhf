@@ -74,14 +74,6 @@ const Followers = site.instagramUrl ? 'a' : 'p';
   }
 
   /* Blend the photo's near-black bottom edge into the page navy. */
-  .media::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: 9%;
-    background: linear-gradient(to bottom, rgba(15, 26, 43, 0), var(--navy));
-  }
-
   .layer {
     position: absolute;
     inset: 0;
@@ -204,8 +196,13 @@ const Followers = site.instagramUrl ? 'a' : 'p';
       height: 680px;
     }
 
+    /* Blends the photo into the copy below it. */
     .media::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
       height: 11%;
+      background: linear-gradient(to bottom, rgba(15, 26, 43, 0), var(--navy));
     }
 
     .copy {

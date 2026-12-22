@@ -31,7 +31,7 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'Coaching', href: '/#program' },
+  { label: 'Coaching', href: '/#services' },
   { label: 'Testimonials', href: '/#testimonials' },
   { label: 'About', href: site.aboutUrl },
   { label: 'Blog', href: site.blogUrl },
@@ -53,7 +53,7 @@ export const testimonials = {
   },
 };
 
-export const program = [
+export const services = [
   {
     title: 'Custom workout program',
     text: 'Built around your goals, schedule and equipment. Updated as you get stronger.',

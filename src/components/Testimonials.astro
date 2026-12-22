@@ -8,7 +8,7 @@ const { clientCount, featured, short } = testimonials;
 
 <section class="testimonials" id="testimonials" aria-labelledby="testimonials-title">
   <div class="photo">
-    <div class="photo-inner" data-parallax="-0.05" data-parallax-center>
+    <div class="photo-inner" data-parallax="-0.03" data-parallax-center>
       <Image
         src={photo}
         alt="Woman holding a push-up on two dumbbells in a dark gym"
@@ -51,13 +51,13 @@ const { clientCount, featured, short } = testimonials;
     overflow: hidden;
   }
 
-  /* Fades into the page above and below, and darkens behind the copy. */
+  /* Fades into the page below, and darkens behind the copy. */
   .photo {
     position: absolute;
     inset: 0;
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 80%, transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 80%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+    mask-image: linear-gradient(to bottom, #000 80%, transparent);
   }
 
   .photo::after {
@@ -70,7 +70,7 @@ const { clientCount, featured, short } = testimonials;
   /* Taller than its frame, so the parallax drift never shows an edge. */
   .photo-inner {
     position: absolute;
-    inset: -8% 0;
+    inset: -5% 0;
     will-change: transform;
   }
 
@@ -174,8 +174,8 @@ const { clientCount, featured, short } = testimonials;
     .photo {
       position: relative;
       height: min(92vw, 680px);
-      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 72%, transparent);
-      mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 72%, transparent);
+      -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+      mask-image: linear-gradient(to bottom, #000 72%, transparent);
     }
 
     .photo::after {

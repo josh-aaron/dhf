@@ -53,20 +53,25 @@ export const testimonials = {
   },
 };
 
+// `icon` names a file in src/assets/icons (Phosphor Icons, light style).
 export const services = [
   {
+    icon: 'barbell',
     title: 'Custom workout program',
     text: 'Built around your goals, schedule and equipment. Updated as you get stronger.',
   },
   {
+    icon: 'bowl-food',
     title: 'Nutrition guidance',
     text: 'Simple targets and habits that fit how you already eat, so it lasts.',
   },
   {
+    icon: 'chats-circle',
     title: 'Access to Dylan',
     text: 'Message Dylan directly with questions about training, food or form.',
   },
   {
+    icon: 'calendar-check',
     title: 'Accountability',
     text: 'Weekly check-ins to review your progress and adjust the plan.',
   },

@@ -47,17 +47,20 @@ const { clientCount, featured, short } = testimonials;
     position: relative;
     display: grid;
     align-items: center;
+    margin-top: calc(-1 * var(--section-blend));
     min-height: clamp(660px, 46vw, 1000px);
     overflow: hidden;
   }
 
-  /* Fades into the page below, and darkens behind the copy. */
+  /* Fades in over the coaching section above and out into the page below, and darkens behind the copy. */
   .photo {
     position: absolute;
     inset: 0;
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
-    mask-image: linear-gradient(to bottom, #000 80%, transparent);
+    --fade-out: 80%;
+    --mask: linear-gradient(to bottom, transparent, #000 var(--section-blend), #000 var(--fade-out), transparent);
+    -webkit-mask-image: var(--mask);
+    mask-image: var(--mask);
   }
 
   .photo::after {
@@ -174,8 +177,7 @@ const { clientCount, featured, short } = testimonials;
     .photo {
       position: relative;
       height: min(92vw, 680px);
-      -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
-      mask-image: linear-gradient(to bottom, #000 72%, transparent);
+      --fade-out: 72%;
     }
 
     .photo::after {

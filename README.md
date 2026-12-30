@@ -30,8 +30,14 @@ Every push to `main` is built and put on GitHub Pages at <https://josh-aaron.git
 All of these are in `src/data/site.ts`:
 
 - [ ] Real client quotes, names, results and the client count (anything in `[brackets]`)
-- [ ] `phone`: example screens in "The tools you need to succeed". Confirm with Dylan that they match what clients really get
+- [ ] `coaching`: the app screen in "Everything you need to succeed" is Trainerize's own marketing image. Get their OK to use it, or replace it with a screenshot from Dylan's account
+- [ ] `coaching.lead`: confirm with Dylan that support is one-on-one
 - [ ] `signupAction`: form endpoint from Dylan's email tool. Until it is set, the form tells visitors nothing was sent
 - [ ] `instagramUrl`: Dylan's profile link
 - [ ] `testimonialsUrl`: once the Testimonials page exists, this turns on "Read more client stories"
 - [ ] `coachingUrl`, `aboutUrl`, `blogUrl`: these point at the current WordPress site. Build the new pages before moving the domain, or these links will break
+
+## App screen and icons
+
+- `src/assets/trainerize/goals.png` is cropped from the [App Store listing](https://apps.apple.com/app/id516851502) for ABC Trainerize, with the sample avatar swapped for one from their [features page](https://www.trainerize.com/features/).
+- `src/icons/` holds duotone icons from [Phosphor](https://phosphoricons.com) (MIT license, included in the folder).

@@ -56,18 +56,32 @@ export const testimonials = {
   },
 };
 
-// TODO: confirm with Dylan that "24/7 Access" is accurate before launch.
-export const services = ['Custom workouts', 'Nutrition guidance', '24/7 Access', 'Accountability'];
+export const services = ['Custom workouts', 'Nutrition guidance', 'Direct Access', 'Accountability'];
 
-// Trainerize's own published images of its app, cut down to the screen. They show sample people
-// and numbers, not Dylan's clients. Sources are in the README.
+// Trainerize's own published images of its app, cut down to the screen, with sample people and
+// numbers. The greeting and messages on the Direct Access screen are our own example, not a real
+// client's. Sources are in the README.
 // TODO: get Trainerize's OK to use these, or swap in screenshots from Dylan's own account.
 export const phone = {
-  caption: 'Screens from the Trainerize app',
+  caption: 'Example screens in the Trainerize app',
   alt: [
     'A workout in the Trainerize app: Chest, Back and Shoulders, 45 minutes, 15 exercises, with the equipment and instructions.',
     'A meal plan in the Trainerize app: daily calories, protein, carbs and fat against their goals, and an omelette suggested for breakfast.',
-    'Messages in the Trainerize app: a coach reminds a client to get a workout in, and the client replies.',
+    'The home screen of the Trainerize app.',
     'Goals and habits in the Trainerize app: a daily calorie target with a protein, carb and fat split, a fitness goal at 39%, and a daily steps habit.',
+  ],
+  client: 'Steph',
+  coach: 'Coach Dylan',
+  messages: [
+    { from: 'client', time: '10:01 AM', text: ['Squats feel off today. Should I swap them?'] },
+    {
+      from: 'coach',
+      time: '10:03 AM',
+      text: [
+        'Go with goblet squats instead. Same sets and reps.',
+        'Send me a video of your first set.',
+      ],
+    },
+    { from: 'client', time: '10:04 AM', text: ['On it, thanks!'] },
   ],
 };

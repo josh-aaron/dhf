@@ -44,6 +44,8 @@ The images in `src/assets/trainerize/` are cropped from images ABC Trainerize ha
 | --- | --- |
 | `workout.png` | [April 2026 product update](https://www.trainerize.com/blog/wp-content/uploads/2026/04/Water-log-page.png) |
 | `meal-plan.png`, `meal-plan-macros.png` | [April 2026 product update](https://www.trainerize.com/blog/wp-content/uploads/2026/04/Frame.png) |
-| `home.png` | [November 2025 app update](https://www.trainerize.com/blog/wp-content/uploads/2025/11/Main-dash.png) |
-| `message-coach.png` (trimmed to its first message), `message-client.png` | [Features page](https://www.trainerize.com/features/) |
+| `home.png` (sample name removed; the site adds its own) | [November 2025 app update](https://www.trainerize.com/blog/wp-content/uploads/2025/11/Main-dash.png) |
+| `client-avatar.png` | [Features page](https://www.trainerize.com/features/) |
 | `goals.png` | [App Store listing](https://apps.apple.com/app/id516851502) |
+
+The messages on the Direct Access screen are example text in `src/data/site.ts`, styled like the app's message cards.

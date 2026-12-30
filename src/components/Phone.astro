@@ -1,35 +1,31 @@
 ---
+import '@fontsource/mulish/latin-400.css';
+import '@fontsource/mulish/latin-800.css';
 import { Image } from 'astro:assets';
+import coachAvatar from '../assets/dylan-avatar.jpg';
+import clientAvatar from '../assets/trainerize/client-avatar.png';
 import goals from '../assets/trainerize/goals.png';
 import home from '../assets/trainerize/home.png';
 import macros from '../assets/trainerize/meal-plan-macros.png';
 import mealPlan from '../assets/trainerize/meal-plan.png';
-import messageClient from '../assets/trainerize/message-client.png';
-import messageCoach from '../assets/trainerize/message-coach.png';
 import workout from '../assets/trainerize/workout.png';
 import { phone, services } from '../data/site';
 
 // Same order as `services`. Pop-outs sit over the edge of the phone, as in Trainerize's own images.
 const screens = [
-  { image: workout, popouts: [] },
-  { image: mealPlan, popouts: [{ image: macros, name: 'macros' }] },
-  {
-    image: home,
-    popouts: [
-      { image: messageCoach, name: 'coach' },
-      { image: messageClient, name: 'client' },
-    ],
-  },
-  { image: goals, popouts: [] },
+  { image: workout },
+  { image: mealPlan, popout: macros },
+  { image: home, messages: phone.messages },
+  { image: goals },
 ];
 ---
 
 <figure class="phone">
   <div class="device">
     {
-      screens.map(({ image, popouts }, i) => (
+      screens.map(({ image, popout, messages }, i) => (
         <div
-          class:list={['screen', { behind: image === home }]}
+          class:list={['screen', { behind: messages }]}
           role="tabpanel"
           id={`service-panel-${i}`}
           aria-label={services[i]}
@@ -37,10 +33,32 @@ const screens = [
         >
           <div class="view">
             <Image src={image} alt={phone.alt[i]} width={image.width} quality={90} />
+            {messages && <p class="greeting">{phone.client}</p>}
           </div>
-          {popouts.map(({ image: popout, name }) => (
-            <Image class={`popout ${name}`} src={popout} alt="" width={popout.width} quality={90} />
-          ))}
+          {popout && (
+            <Image class="popout macros" src={popout} alt="" width={popout.width} quality={90} />
+          )}
+          {messages && (
+            <ul class="popout messages">
+              {messages.map(({ from, time, text }) => (
+                <li class={from}>
+                  <Image
+                    src={from === 'coach' ? coachAvatar : clientAvatar}
+                    alt=""
+                    width={32}
+                    height={32}
+                    densities={[1, 2, 3]}
+                  />
+                  <div>
+                    <p class="from">
+                      {from === 'coach' ? phone.coach : phone.client} <span>{time}</span>
+                    </p>
+                    {text.map((line) => <p>{line}</p>)}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       ))
     }
@@ -105,6 +123,7 @@ const screens = [
   }
 
   .view {
+    position: relative;
     height: 100%;
     border-radius: 42px;
     overflow: hidden;
@@ -117,14 +136,76 @@ const screens = [
   }
 
   /* The home screen is only the backdrop for the messages. */
-  .behind .view :global(img) {
+  .behind .view > * {
     opacity: 0.45;
+  }
+
+  /* Sits where the sample name was in Trainerize's image. */
+  .greeting {
+    position: absolute;
+    top: 32.4cqw;
+    left: 0;
+    right: 0;
+    font: 800 8.4cqw/1.2 Mulish, sans-serif;
+    text-align: center;
+    color: #231f20;
+  }
+
+  .messages {
+    top: 57cqw;
+    left: -14%;
+    width: 128%;
+    display: grid;
+    gap: 10px;
+    font: 14px/1.4 Mulish, sans-serif;
+    color: #231f20;
+  }
+
+  .messages li {
+    display: flex;
+    gap: 10px;
+    width: 88%;
+    padding: 12px 16px 14px 12px;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 10px 28px rgba(15, 26, 43, 0.16);
+  }
+
+  .messages .client {
+    justify-self: end;
+    border-top-right-radius: 0;
+  }
+
+  .messages .coach {
+    border-top-left-radius: 0;
+  }
+
+  .messages li :global(img) {
+    flex: none;
+    border-radius: 50%;
+  }
+
+  .messages li div {
+    flex: 1;
+  }
+
+  .messages p + p + p {
+    margin-top: 6px;
+  }
+
+  .from {
+    display: flex;
+    justify-content: space-between;
+    color: #6f6d6e;
+  }
+
+  .from span {
+    font-size: 12px;
   }
 
   .screen :global(.popout) {
     position: absolute;
     height: auto;
-    filter: drop-shadow(0 10px 20px rgba(15, 26, 43, 0.18));
     transform: translateY(12px);
     transition: transform 0.45s var(--ease);
   }
@@ -138,18 +219,7 @@ const screens = [
     top: 42.4cqw;
     left: 2.5%;
     width: 114%;
-  }
-
-  .screen :global(.coach) {
-    top: 69.5cqw;
-    left: -22%;
-    width: 116%;
-  }
-
-  .screen :global(.client) {
-    top: 115.6cqw;
-    left: 6%;
-    width: 116%;
+    filter: drop-shadow(0 10px 20px rgba(15, 26, 43, 0.18));
   }
 
   figcaption {
@@ -187,6 +257,14 @@ const screens = [
     .device {
       width: calc(100% - 40px);
       max-width: 328px;
+    }
+
+    .messages {
+      font-size: 3.6vw;
+    }
+
+    .messages li {
+      width: 94%;
     }
   }
 </style>

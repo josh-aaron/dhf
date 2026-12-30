@@ -30,22 +30,14 @@ Every push to `main` is built and put on GitHub Pages at <https://josh-aaron.git
 All of these are in `src/data/site.ts`:
 
 - [ ] Real client quotes, names, results and the client count (anything in `[brackets]`)
-- [ ] `phone`: the app screens in "The tools you need to succeed" are Trainerize's own marketing images. Get their OK to use them, or replace them with screenshots from Dylan's account
+- [ ] `coaching`: the app screen in "Everything you need to succeed" is Trainerize's own marketing image. Get their OK to use it, or replace it with a screenshot from Dylan's account
+- [ ] `coaching.lead`: confirm with Dylan that support is one-on-one
 - [ ] `signupAction`: form endpoint from Dylan's email tool. Until it is set, the form tells visitors nothing was sent
 - [ ] `instagramUrl`: Dylan's profile link
 - [ ] `testimonialsUrl`: once the Testimonials page exists, this turns on "Read more client stories"
 - [ ] `coachingUrl`, `aboutUrl`, `blogUrl`: these point at the current WordPress site. Build the new pages before moving the domain, or these links will break
 
-## App screens
+## App screen and icons
 
-The images in `src/assets/trainerize/` are cropped from images ABC Trainerize has published:
-
-| File | Source |
-| --- | --- |
-| `workout.png` (sample name changed to Steph) | [April 2026 product update](https://www.trainerize.com/blog/wp-content/uploads/2026/04/Water-log-page.png) |
-| `meal-plan.png`, `meal-plan-macros.png` | [April 2026 product update](https://www.trainerize.com/blog/wp-content/uploads/2026/04/Frame.png) |
-| `home.png` (sample name removed; the site adds its own) | [November 2025 app update](https://www.trainerize.com/blog/wp-content/uploads/2025/11/Main-dash.png) |
-| `client-avatar.png` | [Features page](https://www.trainerize.com/features/) |
-| `goals.png` (avatar swapped for `client-avatar.png`) | [App Store listing](https://apps.apple.com/app/id516851502) |
-
-The messages on the Direct Access screen are example text in `src/data/site.ts`, styled like the app's message cards.
+- `src/assets/trainerize/goals.png` is cropped from the [App Store listing](https://apps.apple.com/app/id516851502) for ABC Trainerize, with the sample avatar swapped for one from their [features page](https://www.trainerize.com/features/).
+- `src/icons/` holds duotone icons from [Phosphor](https://phosphoricons.com) (MIT license, included in the folder).

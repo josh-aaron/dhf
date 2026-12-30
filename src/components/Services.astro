@@ -1,87 +1,81 @@
 ---
 import Phone from './Phone.astro';
-import { services, site } from '../data/site';
+import { coaching, site } from '../data/site';
+
+const icons = import.meta.glob<string>('../icons/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
 ---
 
 <section class="services" id="services" aria-labelledby="services-title">
-  <div class="inner">
-    <div class="copy" data-reveal>
-      <h2 id="services-title">The tools you need to succeed</h2>
-      <div class="tabs" role="tablist" aria-labelledby="services-title" data-tabs>
-        {
-          services.map((name, i) => (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={i === 0 ? 'true' : 'false'}
-              aria-controls={`service-panel-${i}`}
-              tabindex={i === 0 ? 0 : -1}
-            >
-              {name}
-            </button>
-          ))
-        }
-      </div>
-      <a class="btn btn-navy" href={site.coachingUrl} aria-label="Learn more about online coaching">
-        Learn more<span class="arrow" aria-hidden="true">→</span>
-      </a>
-    </div>
-    <div data-reveal>
+  <div class="intro" data-reveal>
+    <h2 id="services-title">{coaching.heading}</h2>
+    <p>{coaching.lead}</p>
+    <a class="btn btn-navy" href={site.coachingUrl} aria-label="Learn more about online coaching">
+      Learn more<span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+  <div class="stage">
+    <ul>
+      {
+        coaching.services.map(({ name, icon }) => (
+          <li>
+            <span class="icon" aria-hidden="true" set:html={icons[`../icons/${icon}.svg`]} />
+            <h3>{name}</h3>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="phone">
       <Phone />
     </div>
   </div>
 </section>
 
-<script>
-  // Each service name shows its own screen on the phone. Arrow keys move between them.
-  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tabs] [role="tab"]')];
-
-  const select = (next: HTMLButtonElement) => {
-    for (const tab of tabs) {
-      const active = tab === next;
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-      document
-        .getElementById(tab.getAttribute('aria-controls')!)!
-        .toggleAttribute('data-active', active);
-    }
-  };
-
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(tab));
-    tab.addEventListener('keydown', (event) => {
-      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
-      if (!step) return;
-      event.preventDefault();
-      const next = tabs[(i + step + tabs.length) % tabs.length];
-      select(next);
-      next.focus();
-    });
-  });
-</script>
-
 <style>
   .services {
-    padding: 112px var(--page-edge);
-    background: #ffffff;
+    --fade: 230px;
+    /* The color along the top of the testimonials photo. */
+    --photo-top: 32 71 98;
+    position: relative;
+    padding: 112px var(--page-edge) var(--section-blend);
+    overflow: hidden;
+    background: linear-gradient(
+      to bottom,
+      #ffffff 30%,
+      #cfdae7 calc(100% - var(--fade) - var(--section-blend))
+    );
     color: var(--navy);
   }
 
-  .inner {
-    display: grid;
-    grid-template-columns: 5fr 7fr;
-    align-items: center;
-    gap: 48px;
+  /* Darkens the end of the section, phone included, into the photo that follows. */
+  .services::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(var(--fade) + var(--section-blend));
+    background: linear-gradient(
+      to bottom,
+      rgb(var(--photo-top) / 0),
+      rgb(var(--photo-top) / 0.14) 22%,
+      rgb(var(--photo-top) / 0.5) 46%,
+      rgb(var(--photo-top) / 0.86) 68%,
+      rgb(var(--photo-top)) 84%
+    );
+    pointer-events: none;
   }
 
-  .copy {
+  .intro {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
   }
 
   h2,
-  button {
+  h3 {
     font-family: var(--display);
     font-weight: 400;
   }
@@ -89,57 +83,69 @@ import { services, site } from '../data/site';
   h2 {
     font-size: 92px;
     line-height: 0.9;
+    text-wrap: balance;
   }
 
-  .tabs {
-    display: flex;
-    flex-direction: column;
-    margin: 40px 0;
+  .intro p {
+    max-width: 34em;
+    margin: 20px 0 32px;
+    font-size: 22px;
+    line-height: 1.45;
+    color: #45546b;
+    text-wrap: balance;
   }
 
-  button {
-    position: relative;
-    padding: 10px 0 10px 24px;
-    border: 0;
-    background: none;
-    font-size: 40px;
-    line-height: 1;
-    text-align: left;
-    color: #6b7a90;
-    cursor: pointer;
-    transition: color 0.25s;
-  }
-
-  /* Track line, with the selected part drawn over it. */
-  button::before,
-  button::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: #dde4ed;
-  }
-
-  button::after {
-    background: var(--navy);
-    transform: scaleY(0);
-    transition: transform 0.35s var(--ease);
-  }
-
-  button:hover,
-  button[aria-selected='true'] {
-    color: var(--navy);
-  }
-
-  button[aria-selected='true']::after {
-    transform: none;
-  }
-
-  button:focus-visible,
   .btn:focus-visible {
     outline-color: #2f5ea8;
+  }
+
+  .stage {
+    position: relative;
+    height: 610px;
+    margin-top: 72px;
+  }
+
+  .phone {
+    --phone-width: 336px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* Two services on each side of the phone, read down each column. */
+  ul {
+    display: grid;
+    grid-template: auto auto / 1fr 1fr;
+    grid-auto-flow: column;
+    gap: 88px 460px;
+    margin: 0;
+    padding: 56px 0 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .icon :global(svg) {
+    display: block;
+    width: 88px;
+    height: 88px;
+  }
+
+  .icon :global([opacity]) {
+    fill: #5f8fc9;
+    opacity: 0.45;
+  }
+
+  h3 {
+    font-size: 40px;
+    line-height: 1;
   }
 
   @media (max-width: 1100px) {
@@ -147,58 +153,66 @@ import { services, site } from '../data/site';
       font-size: 76px;
     }
 
-    button {
-      font-size: 34px;
+    ul {
+      column-gap: 400px;
+    }
+
+    .icon :global(svg) {
+      width: 72px;
+      height: 72px;
+    }
+
+    h3 {
+      font-size: 32px;
     }
   }
 
+  /* Services in a 2 by 2 grid, with the phone below them. */
   @media (max-width: 860px) {
     .services {
-      padding-block: 80px;
-    }
-
-    .inner {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
-    }
-
-    /* The button moves below the phone, so the names sit right above it. */
-    .copy {
-      display: contents;
+      padding-top: 80px;
     }
 
     h2 {
-      font-size: 72px;
+      font-size: clamp(52px, 16.4vw, 72px);
     }
 
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      column-gap: 16px;
-      margin: 0;
+    .intro p {
+      font-size: 19px;
     }
 
-    button {
-      padding: 14px 0 12px;
-      font-size: 24px;
+    .stage {
+      height: auto;
+      margin-top: 56px;
     }
 
-    button::before,
-    button::after {
-      top: auto;
-      width: auto;
-      right: 0;
-      height: 2px;
+    ul {
+      grid-auto-flow: row;
+      gap: 36px 16px;
+      padding: 0;
     }
 
-    button::after {
-      transform: scaleX(0);
-      transform-origin: left;
+    li {
+      gap: 10px;
     }
 
-    .btn {
-      order: 1;
-      justify-self: start;
+    .icon :global(svg) {
+      width: 64px;
+      height: 64px;
+    }
+
+    h3 {
+      font-size: 28px;
+    }
+
+    .phone {
+      --phone-width: min(300px, 76vw);
+      position: static;
+      display: flex;
+      justify-content: center;
+      height: calc(var(--phone-width) * 1.63);
+      margin-top: 56px;
+      transform: none;
     }
   }
 </style>

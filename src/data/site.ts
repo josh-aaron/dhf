@@ -59,50 +59,15 @@ export const testimonials = {
 // TODO: confirm with Dylan that "24/7 Access" is accurate before launch.
 export const services = ['Custom workouts', 'Nutrition guidance', '24/7 Access', 'Accountability'];
 
-// TODO: example content for the phone in "The tools you need to succeed". Confirm with Dylan that it
-// matches what clients really see in the app they use before launch.
+// Trainerize's own published images of its app, cut down to the screen. They show sample people
+// and numbers, not Dylan's clients. Sources are in the README.
+// TODO: get Trainerize's OK to use these, or swap in screenshots from Dylan's own account.
 export const phone = {
-  caption: 'Example client week',
-  workout: {
-    day: 'Monday',
-    title: 'Upper body',
-    done: 2,
-    exercises: [
-      ['Dumbbell bench press', '3 × 10'],
-      ['One-arm row', '3 × 10'],
-      ['Shoulder press', '3 × 12'],
-      ['Lateral raise', '3 × 15'],
-      ['Plank', '3 × 45 sec'],
-    ],
-  },
-  nutrition: {
-    day: 'Today',
-    title: 'Daily targets',
-    targets: [
-      { label: 'Protein', now: 110, goal: 150, unit: ' g' },
-      { label: 'Calories', now: 1450, goal: 2200, unit: '' },
-    ],
-    meals: [
-      ['Breakfast', 'Greek yogurt, oats, berries'],
-      ['Lunch', 'Chicken and rice bowl'],
-      ['Dinner', 'Salmon, potatoes, greens'],
-    ],
-  },
-  messages: [
-    { from: 'client', text: 'Squats feel off today. Should I swap them?' },
-    { from: 'dylan', text: 'Go with goblet squats instead. Same sets and reps.' },
-    { from: 'dylan', text: 'Send me a video of your first set.' },
-    { from: 'client', text: 'On it, thanks!' },
+  caption: 'Screens from the Trainerize app',
+  alt: [
+    'A workout in the Trainerize app: Chest, Back and Shoulders, 45 minutes, 15 exercises, with the equipment and instructions.',
+    'A meal plan in the Trainerize app: daily calories, protein, carbs and fat against their goals, and an omelette suggested for breakfast.',
+    'Messages in the Trainerize app: a coach reminds a client to get a workout in, and the client replies.',
+    'Goals and habits in the Trainerize app: a daily calorie target with a protein, carb and fat split, a fitness goal at 39%, and a daily steps habit.',
   ],
-  checkIn: {
-    day: 'Week 4',
-    title: 'Check-in',
-    days: [true, false, true, true, false, true, false],
-    rows: [
-      ['Workouts', '4 of 4'],
-      ['Protein target', '6 of 7 days'],
-      ['Energy', 'Good'],
-    ],
-    next: 'Add 5 lb to your rows and keep protein where it is.',
-  },
 };

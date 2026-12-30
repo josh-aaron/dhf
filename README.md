@@ -30,8 +30,20 @@ Every push to `main` is built and put on GitHub Pages at <https://josh-aaron.git
 All of these are in `src/data/site.ts`:
 
 - [ ] Real client quotes, names, results and the client count (anything in `[brackets]`)
-- [ ] `phone`: example screens in "The tools you need to succeed". Confirm with Dylan that they match what clients really get
+- [ ] `phone`: the app screens in "The tools you need to succeed" are Trainerize's own marketing images. Get their OK to use them, or replace them with screenshots from Dylan's account
 - [ ] `signupAction`: form endpoint from Dylan's email tool. Until it is set, the form tells visitors nothing was sent
 - [ ] `instagramUrl`: Dylan's profile link
 - [ ] `testimonialsUrl`: once the Testimonials page exists, this turns on "Read more client stories"
 - [ ] `coachingUrl`, `aboutUrl`, `blogUrl`: these point at the current WordPress site. Build the new pages before moving the domain, or these links will break
+
+## App screens
+
+The images in `src/assets/trainerize/` are cropped from images ABC Trainerize has published:
+
+| File | Source |
+| --- | --- |
+| `workout.png` | [April 2026 product update](https://www.trainerize.com/blog/wp-content/uploads/2026/04/Water-log-page.png) |
+| `meal-plan.png`, `meal-plan-macros.png` | [April 2026 product update](https://www.trainerize.com/blog/wp-content/uploads/2026/04/Frame.png) |
+| `home.png` | [November 2025 app update](https://www.trainerize.com/blog/wp-content/uploads/2025/11/Main-dash.png) |
+| `message-coach.png` (trimmed to its first message), `message-client.png` | [Features page](https://www.trainerize.com/features/) |
+| `goals.png` | [App Store listing](https://apps.apple.com/app/id516851502) |

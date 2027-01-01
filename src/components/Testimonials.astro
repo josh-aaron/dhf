@@ -1,208 +1,143 @@
 ---
-import { Image } from 'astro:assets';
-import photo from '../assets/testimonials-pushup.jpg';
-import { site, testimonials } from '../data/site';
-
-const { clientCount, featured, short } = testimonials;
+import { site } from '../data/site';
+import { clientCount, featured } from '../data/testimonials';
 ---
 
 <section class="testimonials" id="testimonials" aria-labelledby="testimonials-title">
-  <div class="photo">
-    <div class="photo-inner" data-parallax="-0.03" data-parallax-center>
-      <Image
-        src={photo}
-        alt="Woman holding a push-up on two dumbbells in a dark gym"
-        widths={[960, 1440, 1934]}
-        sizes="(max-width: 1100px) 255vw, 130vw"
-        format="webp"
-        quality={80}
-      />
-    </div>
-  </div>
-  <div class="copy">
-    <h2 class="section-title" id="testimonials-title" data-reveal>
-      Achieving <span class="volt">real</span> results for [<span class="volt">{clientCount}</span>] clients
-    </h2>
-    <figure class="featured" data-reveal>
-      <blockquote>“{featured.quote}”</blockquote>
-      <figcaption><strong>{featured.name}</strong><span>{featured.result}</span></figcaption>
-    </figure>
-    <figure class="short" data-reveal>
-      <blockquote>“{short.quote}”</blockquote>
-      <figcaption><strong>{short.name}</strong><span>{short.result}</span></figcaption>
-    </figure>
+  <h2 class="section-title" id="testimonials-title" data-reveal>
+    Achieving real results for <span class="volt">{clientCount}</span> clients
+  </h2>
+  <div class="quotes">
     {
-      site.testimonialsUrl && (
-        <a class="more" href={site.testimonialsUrl} data-reveal>
-          Read more client stories
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
-      )
+      featured.map(({ name, highlight, result }, i) => (
+        <figure data-reveal style={`--delay: ${i * 90}ms`}>
+          {result && <h3>{result}</h3>}
+          <blockquote>“{highlight}”</blockquote>
+          <figcaption>{name}</figcaption>
+        </figure>
+      ))
     }
   </div>
+  <a class="btn btn-outline" href={site.testimonialsUrl} data-reveal>
+    Read more client stories<span class="arrow" aria-hidden="true">→</span>
+  </a>
 </section>
 
 <style>
   .testimonials {
-    position: relative;
-    display: grid;
-    align-items: center;
-    margin-top: calc(-1 * var(--section-blend));
-    min-height: clamp(660px, 46vw, 1000px);
-    overflow: hidden;
-  }
-
-  /* Fades in over the coaching section above and out into the page below, and darkens behind the copy. */
-  .photo {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    --fade-out: 80%;
-    --mask: linear-gradient(to bottom, transparent, #000 var(--section-blend), #000 var(--fade-out), transparent);
-    -webkit-mask-image: var(--mask);
-    mask-image: var(--mask);
-  }
-
-  .photo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to right, transparent 34%, rgba(11, 20, 34, 0.8) 62%);
-  }
-
-  /* Taller than its frame, so the parallax drift never shows an edge. */
-  .photo-inner {
-    position: absolute;
-    inset: -5% 0;
-    will-change: transform;
-  }
-
-  .photo-inner :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 18% 50%;
-  }
-
-  .copy {
-    position: relative;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 40px;
-    width: min(620px, 50vw - var(--gutter) - 24px);
-    margin-left: calc(50vw + 24px);
-    padding: 112px 0;
+    align-items: center;
+    padding: 72px var(--page-edge) 112px;
   }
 
   .section-title {
-    font-size: 52px;
+    margin-bottom: 56px;
+    font-size: 56px;
     line-height: 1.08;
     letter-spacing: -0.01em;
+    text-align: center;
   }
 
   .volt {
     color: var(--volt);
+    white-space: nowrap;
+  }
+
+  /* Three equal cards. Every name sits on the same line, however long the quote is. */
+  .quotes {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 32px;
+    border-radius: 14px;
+    background: var(--navy-raised);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 46px;
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+
+  blockquote {
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--text-soft);
+    text-wrap: pretty;
   }
 
   figcaption {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 12px;
+    margin-top: auto;
+    padding-top: 12px;
     font-size: 16px;
-    color: var(--text-muted);
-  }
-
-  figcaption strong {
-    font-weight: 600;
-    color: var(--text);
-  }
-
-  .featured {
-    display: grid;
-    gap: 20px;
-  }
-
-  .featured blockquote {
-    font-size: 28px;
-    line-height: 1.35;
-  }
-
-  .short {
-    display: grid;
-    gap: 12px;
-    width: 100%;
-    padding-top: 32px;
-    border-top: 1px solid var(--line-strong);
-  }
-
-  .short blockquote {
-    font-size: 18px;
-    line-height: 1.55;
-    color: var(--text-soft);
-  }
-
-  .more {
-    display: inline-flex;
-    gap: 8px;
-    padding: 8px 0 4px;
-    border-bottom: 1px solid var(--line-strong);
     font-weight: 600;
   }
 
-  @media (max-width: 1240px) {
-    .photo-inner :global(img) {
-      object-position: 26% 50%;
-    }
-
-    .copy {
-      gap: 32px;
-    }
-
-    .section-title {
-      font-size: 42px;
-    }
-
-    .featured blockquote {
-      font-size: 24px;
-    }
+  .btn {
+    margin-top: 48px;
   }
 
-  /* Photo on top, copy below it. */
   @media (max-width: 1100px) {
-    .testimonials {
-      min-height: 0;
+    .section-title {
+      font-size: 44px;
     }
 
-    .photo {
-      position: relative;
-      height: min(92vw, 680px);
-      --fade-out: 72%;
+    .quotes {
+      gap: 16px;
     }
 
-    .photo::after {
-      content: none;
+    figure {
+      padding: 24px;
     }
 
-    .photo-inner :global(img) {
-      object-position: 6% 50%;
+    h3 {
+      font-size: clamp(28px, 3.3vw, 36px);
     }
 
-    .copy {
-      width: auto;
-      max-width: 640px;
-      margin: 0;
-      padding: 8px var(--gutter) 88px;
+    blockquote {
+      font-size: 17px;
     }
   }
 
-  @media (max-width: 760px) {
-    .copy {
-      padding-bottom: 72px;
+  @media (max-width: 860px) {
+    .testimonials {
+      padding: 48px var(--page-edge) 72px;
     }
 
     .section-title {
+      margin-bottom: 40px;
       font-size: 36px;
+    }
+
+    .quotes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    figure {
+      gap: 16px;
+    }
+
+    h3 {
+      font-size: 40px;
+    }
+
+    blockquote {
+      font-size: 18px;
+    }
+
+    .btn {
+      margin-top: 32px;
     }
   }
 </style>

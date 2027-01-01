@@ -36,33 +36,32 @@ const icons = import.meta.glob<string>('../icons/*.svg', {
 
 <style>
   .services {
-    --fade: 230px;
-    /* The color along the top of the testimonials photo. */
-    --photo-top: 32 71 98;
+    --fade: 310px;
+    --dusk: 32 71 98;
     position: relative;
-    padding: 112px var(--page-edge) var(--section-blend);
+    padding: 112px var(--page-edge) 80px;
     overflow: hidden;
     background: linear-gradient(
       to bottom,
       #ffffff 30%,
-      #cfdae7 calc(100% - var(--fade) - var(--section-blend))
+      #cfdae7 calc(100% - var(--fade))
     );
     color: var(--navy);
   }
 
-  /* Darkens the end of the section, phone included, into the photo that follows. */
+  /* Darkens the end of the section, phone included, into the navy section that follows. */
   .services::after {
     content: '';
     position: absolute;
     inset: auto 0 0;
-    height: calc(var(--fade) + var(--section-blend));
+    height: var(--fade);
     background: linear-gradient(
       to bottom,
-      rgb(var(--photo-top) / 0),
-      rgb(var(--photo-top) / 0.14) 22%,
-      rgb(var(--photo-top) / 0.5) 46%,
-      rgb(var(--photo-top) / 0.86) 68%,
-      rgb(var(--photo-top)) 84%
+      rgb(var(--dusk) / 0),
+      rgb(var(--dusk) / 0.14) 22%,
+      rgb(var(--dusk) / 0.5) 46%,
+      rgb(24 50 73 / 0.88) 68%,
+      var(--navy) 90%
     );
     pointer-events: none;
   }

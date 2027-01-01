@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+import { clientCount, testimonials, type Testimonial } from '../data/testimonials';
+
+// Splits a paragraph around the highlighted sentence, if it has it.
+const split = (paragraph: string, { highlight }: Testimonial) => {
+  const at = paragraph.indexOf(highlight);
+  return at < 0
+    ? [paragraph, '', '']
+    : [paragraph.slice(0, at), highlight, paragraph.slice(at + highlight.length)];
+};
+---
+
+<Layout
+  title="Client testimonials | Dylan Holvey Fitness"
+  description="Dylan Holvey’s online coaching clients on their training, their results and what working with Dylan is like."
+>
+  <div class="page">
+    <header>
+      <h1>Testimonials</h1>
+      <p>Dylan has coached {clientCount} clients. Here are some of their stories, in their own words.</p>
+    </header>
+
+    {
+      testimonials.map((testimonial) => (
+        <article data-reveal>
+          <h2>{testimonial.name}</h2>
+          <blockquote>
+            {testimonial.paragraphs.map((paragraph, i) => {
+              const [before, highlight, after] = split(paragraph, testimonial);
+              const last = i === testimonial.paragraphs.length - 1;
+              return (
+                <p>{i === 0 && '“'}{before}{highlight && <strong>{highlight}</strong>}{after}{last && '”'}</p>
+              );
+            })}
+          </blockquote>
+        </article>
+      ))
+    }
+
+    <a class="btn btn-volt" href={site.applyUrl}>Apply for coaching</a>
+  </div>
+</Layout>
+
+<style>
+  .page {
+    padding: 168px var(--page-edge) 112px;
+  }
+
+  header {
+    padding-bottom: 72px;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--display);
+    font-weight: 400;
+  }
+
+  h1 {
+    font-size: 104px;
+    line-height: 0.85;
+    letter-spacing: 0.01em;
+  }
+
+  header p {
+    max-width: 30em;
+    margin-top: 24px;
+    font-size: 22px;
+    line-height: 1.45;
+    color: var(--text-soft);
+    text-wrap: balance;
+  }
+
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 48px;
+    padding: 56px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  h2 {
+    font-size: 44px;
+    line-height: 1;
+  }
+
+  blockquote {
+    display: grid;
+    gap: 20px;
+    max-width: 680px;
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--text-soft);
+    text-wrap: pretty;
+  }
+
+  strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .btn {
+    margin-top: 16px;
+  }
+
+  @media (max-width: 860px) {
+    .page {
+      padding: 128px var(--page-edge) 80px;
+    }
+
+    header {
+      padding-bottom: 56px;
+    }
+
+    h1 {
+      font-size: clamp(56px, 17.5vw, 88px);
+    }
+
+    header p {
+      font-size: 19px;
+    }
+
+    article {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding: 40px 0;
+    }
+
+    h2 {
+      font-size: 36px;
+    }
+  }
+</style>

@@ -22,9 +22,8 @@ export const site = {
 
   testimonialsUrl: `${home}testimonials/`,
 
-  // TODO: add Dylan's profile URL. Links the follower count and adds a footer link.
+  // TODO: add Dylan's profile URL. Adds a footer link.
   instagramUrl: '',
-  instagramFollowers: '148K',
 
   // TODO: form endpoint from Dylan's email tool. Until then the form sends nothing
   // and tells the visitor so.

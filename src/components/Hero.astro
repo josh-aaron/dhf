@@ -9,8 +9,6 @@ import { site } from '../data/site';
 // The frame is at least 832px wide on phones and 1210px on desktop.
 const widths = [960, 1440, 1920, 2560];
 const sizes = '(max-width: 760px) 860px, (max-width: 1000px) 1180px, max(114vw, 1210px)';
-
-const Followers = site.instagramUrl ? 'a' : 'p';
 ---
 
 <section class="hero" id="top">
@@ -48,14 +46,6 @@ const Followers = site.instagramUrl ? 'a' : 'p';
       <a class="btn btn-volt" href={site.applyUrl}>Apply for coaching</a>
       <a class="btn btn-outline" href="#guide">Get two free workouts</a>
     </div>
-    <Followers class="followers" href={site.instagramUrl || undefined}>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-        <circle cx="12" cy="12" r="4"></circle>
-        <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle>
-      </svg>
-      <span><strong>{site.instagramFollowers}</strong> followers on Instagram</span>
-    </Followers>
   </div>
 </section>
 
@@ -129,10 +119,6 @@ const Followers = site.instagramUrl ? 'a' : 'p';
     animation-delay: 0.2s;
   }
 
-  .copy > :nth-child(4) {
-    animation-delay: 0.3s;
-  }
-
   h1 {
     font-family: var(--display);
     font-weight: 400;
@@ -158,19 +144,6 @@ const Followers = site.instagramUrl ? 'a' : 'p';
     flex-wrap: wrap;
     gap: 12px;
     padding-top: 8px;
-  }
-
-  .followers {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 15px;
-    color: var(--text-soft);
-  }
-
-  .followers strong {
-    font-weight: 600;
-    color: var(--text);
   }
 
   @keyframes rise {

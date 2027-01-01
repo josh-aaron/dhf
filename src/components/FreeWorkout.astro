@@ -138,7 +138,8 @@ import { site } from '../data/site';
     display: none;
   }
 
-  /* Card first, then the whole photo below it, fading into the footer. */
+  /* Card first, then the whole photo below it, fading into the footer. She is 24% in from
+     the photo's left edge, so at this height the left-aligned crop centers her. */
   @media (max-width: 860px) {
     .guide {
       min-height: 0;
@@ -150,11 +151,11 @@ import { site } from '../data/site';
       position: relative;
       inset: auto;
       order: 1;
-      height: min(84vw, 620px);
+      height: 81vw;
     }
 
     .photo-inner :global(img) {
-      object-position: 6% 50%;
+      object-position: left center;
     }
 
     .card {

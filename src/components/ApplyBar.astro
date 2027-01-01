@@ -1,0 +1,85 @@
+---
+import { site } from '../data/site';
+---
+
+{/* Phones and tablets only, where the menu bar has no Apply button. Starts hidden and
+    shows once no other Apply button is on screen, so there are never two at once. */}
+<div class="apply-bar" data-apply-bar>
+  <a class="btn btn-volt" href={site.applyUrl}>Apply for coaching</a>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-apply-bar]')!;
+  const href = bar.querySelector('a')!.getAttribute('href')!;
+  const others = document.querySelectorAll(`main a[href="${CSS.escape(href)}"]`);
+  const inView = new Set<Element>();
+  let typing = false;
+
+  const update = () => bar.classList.toggle('is-shown', inView.size === 0 && !typing);
+
+  // The top margin is the menu bar: a button behind it doesn't count as on screen.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) inView.add(target);
+        else inView.delete(target);
+      }
+      update();
+    },
+    { rootMargin: '-72px 0px 0px' },
+  );
+  others.forEach((el) => observer.observe(el));
+  if (!others.length) update();
+
+  // Out of the way while the on-screen keyboard is open.
+  const isField = (target: EventTarget | null) => target instanceof HTMLInputElement;
+  document.addEventListener('focusin', (event) => {
+    typing = isField(event.target);
+    update();
+  });
+  document.addEventListener('focusout', () => {
+    typing = false;
+    update();
+  });
+</script>
+
+<style>
+  .apply-bar {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .apply-bar {
+      position: fixed;
+      z-index: 9;
+      inset: auto 0 0;
+      display: block;
+      padding: 12px var(--gutter) max(12px, env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      background: var(--navy);
+      visibility: hidden;
+      transform: translateY(100%);
+      transition:
+        transform 0.3s var(--ease),
+        visibility 0.3s;
+    }
+
+    .apply-bar.is-shown {
+      visibility: visible;
+      transform: none;
+    }
+
+    .btn {
+      display: flex;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+  }
+
+  /* Phones held sideways have no height to spare. */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .apply-bar {
+      display: none;
+    }
+  }
+</style>

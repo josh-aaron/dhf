@@ -55,8 +55,9 @@ import { site } from '../data/site';
        fits the gap between the two words. */
     --figure: min(var(--height) * 0.86, 48.4vw);
     --u: calc(var(--figure) / 48.4);
-    /* Half the width of the name. */
-    --half: calc(var(--u) * 42.3);
+    /* Half the width of the name. Its outer edges line up with the nav logo on a
+       1440 x 810 screen. */
+    --half: calc(var(--u) * 45.83);
     height: var(--height);
     overflow: hidden;
     background: #060a12;
@@ -89,12 +90,13 @@ import { site } from '../data/site';
   .figure :global(img) {
     position: absolute;
     bottom: 0;
-    /* The photo is 860 x 1340, with his face 54% of the way across. */
-    left: calc(50% - var(--u) * 2.5);
+    /* Puts the same gap on both sides of his head. In the 860 x 1340 photo, his head is
+       centered 52% of the way across. */
+    left: calc(50% + var(--u) * -2.91);
     height: var(--figure);
     width: auto;
     max-width: none;
-    translate: -54% 0;
+    translate: -51.98% 0;
     animation: light-up 1.2s 0.15s ease-out both;
   }
 
@@ -131,8 +133,18 @@ import { site } from '../data/site';
     animation: rise 1s 0.1s var(--ease) both;
   }
 
+  /* Trims the blank space built into each letter's sides, so the edges line up exactly. */
+  h1 span:nth-child(1) {
+    margin-left: -0.041em;
+  }
+
+  h1 span:nth-child(2) {
+    margin-right: -0.009em;
+  }
+
   h1 .fitness {
     grid-column: 1 / -1;
+    margin-right: -0.022em;
     margin-top: 0.22em;
     font-size: 0.47em;
     text-align: right;
@@ -196,6 +208,7 @@ import { site } from '../data/site';
       top: 78px;
       bottom: auto;
       left: 50%;
+      translate: -54% 0;
       -webkit-mask-image: linear-gradient(#000 58%, transparent 92%);
       mask-image: linear-gradient(#000 58%, transparent 92%);
     }

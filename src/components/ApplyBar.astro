@@ -2,45 +2,146 @@
 import { site } from '../data/site';
 ---
 
-{/* Phones and tablets only, where the menu bar has no Apply button. Starts hidden and
-    shows once no other Apply button is on screen, so there are never two at once. */}
+{/* Phones and tablets only, where the menu bar has no Apply button. The bar shows once the
+    page's first section ([data-hero]) has scrolled away. On the home page the hero's Apply
+    button ([data-apply-source]) turns into the bar's button: the button below takes its
+    place, then moves and widens with the scroll until the bar slides in behind it. */}
 <div class="apply-bar" data-apply-bar>
-  <a class="btn btn-volt" href={site.applyUrl}>Apply for coaching</a>
+  <div class="surface"></div>
+  <div class="mover" data-mover>
+    <a class="btn btn-volt" href={site.applyUrl}><span data-label>Apply for coaching</span></a>
+  </div>
 </div>
 
 <script>
   const bar = document.querySelector<HTMLElement>('[data-apply-bar]')!;
-  const href = bar.querySelector('a')!.getAttribute('href')!;
-  const others = document.querySelectorAll(`main a[href="${CSS.escape(href)}"]`);
-  const inView = new Set<Element>();
-  let typing = false;
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero) setUp(hero);
 
-  const update = () => bar.classList.toggle('is-shown', inView.size === 0 && !typing);
+  function setUp(hero: HTMLElement) {
+    const mover = bar.querySelector<HTMLElement>('[data-mover]')!;
+    const label = bar.querySelector<HTMLElement>('[data-label]')!;
+    const source = document.querySelector<HTMLElement>('[data-apply-source]');
+    const morphs = source && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const NAV = 72;
 
-  // The top margin is the menu bar: a button behind it doesn't count as on screen.
-  const observer = new IntersectionObserver(
-    (entries) => {
+    let past = false;
+    let typing = false;
+    let otherInView = false;
+    let active = false;
+    // Measured once, so scrolling only ever writes styles that skip page layout.
+    let from = { x: 0, y: 0, cut: 0 };
+    let end = 1;
+    let width = 0;
+    let last = -1;
+
+    const update = () => {
+      const shown = (past || (morphs && active)) && !typing && !otherInView;
+      bar.classList.toggle('is-shown', shown);
+      bar.classList.toggle('is-past', past);
+    };
+
+    const measure = () => {
+      width = window.innerWidth;
+      const heroBox = hero.getBoundingClientRect();
+      end = Math.max(1, heroBox.bottom + window.scrollY - NAV);
+      if (!morphs) return;
+      active = getComputedStyle(bar).display !== 'none';
+      document.documentElement.classList.toggle('apply-morph', active);
+      const button = source.getBoundingClientRect();
+      // Layout position of the bar's button, without its current transform.
+      const dock = {
+        left: bar.offsetLeft + mover.offsetLeft,
+        top: window.innerHeight - bar.offsetHeight + mover.offsetTop,
+      };
+      from = {
+        x: button.left - dock.left,
+        y: button.top + window.scrollY - dock.top,
+        cut: mover.offsetWidth - button.width,
+      };
+      last = -1;
+    };
+
+    const draw = () => {
+      const scroll = window.scrollY;
+      const nowPast = scroll >= end;
+      if (nowPast !== past) {
+        past = nowPast;
+        update();
+      }
+      if (!morphs || !active) return;
+      const t = Math.min(1, Math.max(0, scroll / (end * 0.9)));
+      if (t === last && scroll >= 0) return;
+      last = t;
+      const left = 1 - t * t * (3 - 2 * t);
+      // Below zero while iOS bounces at the top: stay with the hero.
+      const y = from.y * left - Math.min(0, scroll);
+      mover.style.transform = `translate3d(${from.x * left}px, ${y}px, 0)`;
+      mover.style.clipPath = `inset(0 ${from.cut * left}px 0 0 round 10px)`;
+      label.style.transform = `translate3d(${(-from.cut / 2) * left}px, 0, 0)`;
+    };
+
+    let queued = false;
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        draw();
+      });
+    };
+    const refresh = () => {
+      measure();
+      draw();
+      update();
+    };
+
+    window.addEventListener('scroll', queue, { passive: true });
+    // A phone's toolbar sliding away also fires resize. The button is pinned to the bottom
+    // edge and follows it, so measuring again mid-scroll would only make it jump.
+    window.addEventListener('resize', () => {
+      if (window.innerWidth !== width || window.scrollY < 2) refresh();
+    });
+
+    // Another Apply button on screen (end of the Testimonials page) sends the bar away.
+    const href = bar.querySelector('a')!.getAttribute('href')!;
+    const inView = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
         if (isIntersecting) inView.add(target);
         else inView.delete(target);
       }
+      otherInView = inView.size > 0;
       update();
-    },
-    { rootMargin: '-72px 0px 0px' },
-  );
-  others.forEach((el) => observer.observe(el));
-  if (!others.length) update();
+    });
+    document.querySelectorAll(`main a[href="${CSS.escape(href)}"]`).forEach((el) => {
+      if (el !== source) observer.observe(el);
+    });
 
-  // Out of the way while the on-screen keyboard is open.
-  const isField = (target: EventTarget | null) => target instanceof HTMLInputElement;
-  document.addEventListener('focusin', (event) => {
-    typing = isField(event.target);
-    update();
-  });
-  document.addEventListener('focusout', () => {
-    typing = false;
-    update();
-  });
+    // Out of the way while the on-screen keyboard is open.
+    document.addEventListener('focusin', (event) => {
+      typing = event.target instanceof HTMLInputElement;
+      update();
+    });
+    document.addEventListener('focusout', () => {
+      typing = false;
+      update();
+    });
+
+    // Take over from the hero's button once it has finished fading in, or on first scroll.
+    if (!morphs) return refresh();
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      window.removeEventListener('scroll', start);
+      document.fonts.ready.then(refresh);
+    };
+    window.addEventListener('scroll', start, { passive: true });
+    Promise.all(
+      (source.parentElement?.getAnimations() ?? []).map((animation) => animation.finished),
+    ).then(start, start);
+  }
 </script>
 
 <style>
@@ -48,16 +149,17 @@ import { site } from '../data/site';
     display: none;
   }
 
-  @media (max-width: 860px) {
+  /* Same condition as --apply-bar in global.css. */
+  @media (max-width: 860px) and (min-height: 501px),
+    (max-width: 860px) and (orientation: portrait) {
     .apply-bar {
       position: fixed;
       z-index: 9;
       inset: auto 0 0;
       display: block;
       padding: 12px var(--gutter) max(12px, env(safe-area-inset-bottom));
-      border-top: 1px solid var(--line);
-      background: var(--navy);
       visibility: hidden;
+      pointer-events: none;
       transform: translateY(100%);
       transition:
         transform 0.3s var(--ease),
@@ -69,17 +171,50 @@ import { site } from '../data/site';
       transform: none;
     }
 
-    .btn {
-      display: flex;
+    /* The button is already in place when it takes over, so nothing should slide. */
+    :global(.apply-morph) .apply-bar:not(.is-past) {
+      transition: none;
+    }
+
+    .surface {
+      position: absolute;
+      inset: 0;
+      border-top: 1px solid var(--line);
+      background: var(--navy);
+      transform: translateY(100%);
+      transition: transform 0.35s var(--ease);
+    }
+
+    .is-past .surface {
+      pointer-events: auto;
+      transform: none;
+    }
+
+    .mover {
+      position: relative;
       max-width: 480px;
       margin: 0 auto;
+      pointer-events: auto;
+    }
+
+    .btn {
+      display: flex;
+    }
+
+    .btn:focus-visible {
+      outline-color: var(--navy);
+      outline-offset: -5px;
+    }
+
+    :global(.apply-morph [data-apply-source]) {
+      visibility: hidden;
     }
   }
 
-  /* Phones held sideways have no height to spare. */
-  @media (max-height: 500px) and (orientation: landscape) {
-    .apply-bar {
-      display: none;
+  /* Matches the hero's button size. */
+  @media (min-width: 375px) and (max-width: 480px) {
+    .btn {
+      font-size: 15px;
     }
   }
 </style>

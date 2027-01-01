@@ -233,7 +233,7 @@ a {
 }
 
 @media (max-width: 860px) and (min-height: 501px), (max-width: 860px) and (orientation: portrait) {
-  :root {
+  :root:has([data-hero]) {
     --apply-bar: calc(61px + max(12px, env(safe-area-inset-bottom)));
   }
 }

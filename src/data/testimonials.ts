@@ -96,7 +96,7 @@ export const testimonials: Testimonial[] = [
 ];
 
 // Shown on the home page, in this order. Three of similar length keep the cards even.
-export const featured = ['Madison G.', 'CJ V.', 'Alex M.'].map((name) => {
+export const featured = ['CJ V.', 'Alex M.', 'Madison G.'].map((name) => {
   const match = testimonials.find((testimonial) => testimonial.name === name);
   if (!match) throw new Error(`No testimonial from "${name}"`);
   return match;

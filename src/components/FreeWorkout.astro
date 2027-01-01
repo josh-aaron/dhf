@@ -11,15 +11,17 @@ import { site } from '../data/site';
         src={photo}
         alt="Woman holding a push-up on two dumbbells in a dark gym"
         widths={[960, 1440, 1934]}
-        sizes="(max-width: 860px) 255vw, 130vw"
+        sizes="(max-width: 860px) 255vw, (max-width: 1440px) 1800px, 125vw"
         format="webp"
         quality={80}
       />
     </div>
   </div>
   <div class="card" data-reveal>
-    <h2 id="guide-title">Get two free workouts</h2>
-    <p>Full beginner sessions you can start this week, sent to your inbox.</p>
+    <div class="text">
+      <h2 id="guide-title">Get two free workouts</h2>
+      <p>Full beginner sessions you can start this week, sent to your inbox.</p>
+    </div>
     <form method="post" action={site.signupAction || undefined} data-signup>
       <label for="email">Email address</label>
       <input id="email" name={site.signupEmailField} type="email" autocomplete="email" required />
@@ -75,6 +77,36 @@ import { site } from '../data/site';
     object-position: 18% 50%;
   }
 
+  /* Desktop: the left dumbbell, 7% in from the photo's left edge, lines up with the left
+     edge of the page content. Below this width the card would cover part of her face. */
+  @media (min-width: 1001px) {
+    .photo {
+      container-type: size;
+    }
+
+    .photo-inner :global(img) {
+      /* Just big enough to cover the frame: 110% of its height at the photo's 2.38:1 shape. */
+      --width: max(100cqw, 262cqh);
+      --left: calc(var(--page-edge) - var(--width) * 0.07);
+      /* On wide screens the photo starts inside the screen edge, so that side fades in. */
+      --fade: clamp(0px, var(--left) * 2, var(--width) * 0.07);
+      position: absolute;
+      left: var(--left);
+      width: var(--width);
+      max-width: none;
+      --mask: linear-gradient(
+        to right,
+        transparent,
+        rgb(0 0 0 / 0.15) calc(var(--fade) * 0.25),
+        rgb(0 0 0 / 0.5) calc(var(--fade) * 0.5),
+        rgb(0 0 0 / 0.85) calc(var(--fade) * 0.75),
+        #000 var(--fade)
+      );
+      -webkit-mask-image: var(--mask);
+      mask-image: var(--mask);
+    }
+  }
+
   .card {
     position: relative;
     width: min(560px, 44vw);
@@ -93,7 +125,7 @@ import { site } from '../data/site';
     line-height: 0.9;
   }
 
-  .card > p {
+  .text p {
     margin-bottom: 32px;
     font-size: 17px;
     line-height: 1.6;
@@ -136,6 +168,29 @@ import { site } from '../data/site';
 
   .status:empty {
     display: none;
+  }
+
+  /* Desktop: the heading runs on one line, sized to end level with the field and button. */
+  @media (min-width: 861px) {
+    .text {
+      container-type: inline-size;
+    }
+
+    h2 {
+      font-size: 13cqi;
+      white-space: nowrap;
+    }
+
+    /* Fits on one line once the card is at its full width. */
+    .text p {
+      font-size: 15.5px;
+    }
+  }
+
+  @media (min-width: 861px) and (max-width: 1100px) {
+    .card {
+      padding: 40px;
+    }
   }
 
   /* Card first, then the whole photo below it, fading into the footer. She is 24% in from

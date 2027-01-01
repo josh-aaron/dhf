@@ -1,4 +1,5 @@
 // Client testimonials, word for word as Dylan sent them. Don't reword them.
+// Names are first name and last initial only.
 // `highlight` must be an exact piece of one paragraph. It stands out on the Testimonials
 // page, and it is the quote shown on the home page for the clients in `featured`.
 export interface Testimonial {
@@ -23,7 +24,7 @@ export const testimonials: Testimonial[] = [
     ],
   },
   {
-    name: 'Madison Grefenstette',
+    name: 'Madison G.',
     highlight:
       'The transformation has been so much more than physical and I started believing in what my body was capable of rather than focusing on what was holding me back.',
     paragraphs: [
@@ -34,7 +35,7 @@ export const testimonials: Testimonial[] = [
     ],
   },
   {
-    name: 'Alex Martin',
+    name: 'Alex M.',
     highlight:
       'In the year and a half that we’ve worked together, I’ve gained 15+ pounds of muscle, grown considerably stronger, and developed a much deeper understanding of fitness.',
     paragraphs: [
@@ -45,7 +46,7 @@ export const testimonials: Testimonial[] = [
     ],
   },
   {
-    name: 'Natalie Augustine',
+    name: 'Natalie A.',
     highlight:
       'Having someone in your corner to help you navigate the complexities and curve balls in life and keep you on the wagon is an absolute game changer and invaluable to me.',
     paragraphs: [
@@ -53,7 +54,7 @@ export const testimonials: Testimonial[] = [
     ],
   },
   {
-    name: 'Eric Winter',
+    name: 'Eric W.',
     highlight:
       'Fast forward 2 years later and I’m in the best shape of my life with only more growth to come.',
     paragraphs: [
@@ -63,7 +64,7 @@ export const testimonials: Testimonial[] = [
     ],
   },
   {
-    name: 'Jim Goodall',
+    name: 'Jim G.',
     highlight:
       'He helps me reach athletic goals and overcome medical hurdles with empathy, compassion, and just the right amount of encouragement when I need it.',
     paragraphs: [
@@ -74,7 +75,7 @@ export const testimonials: Testimonial[] = [
     ],
   },
   {
-    name: 'George D',
+    name: 'George D.',
     highlight:
       'I’m not looking to become huge; I just want to feel capable and healthy in my daily life, and Dylan is setting me up with habits I can follow for the rest of my life.',
     paragraphs: [
@@ -89,8 +90,8 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-// Shown on the home page, in this order. The first one is the largest.
-export const featured = ['CJ V.', 'Madison Grefenstette', 'Alex Martin'].map((name) => {
+// Shown on the home page, in this order. Three of similar length keep the columns even.
+export const featured = ['CJ V.', 'Madison G.', 'Alex M.'].map((name) => {
   const match = testimonials.find((testimonial) => testimonial.name === name);
   if (!match) throw new Error(`No testimonial from "${name}"`);
   return match;

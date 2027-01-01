@@ -18,40 +18,41 @@ import { clientCount, featured } from '../data/testimonials';
       />
     </div>
   </div>
-  <div class="copy">
-    <h2 class="section-title" id="testimonials-title" data-reveal>
-      Achieving <span class="volt">real</span> results for <span class="volt">{clientCount}</span> clients
-    </h2>
+  <h2 class="section-title" id="testimonials-title" data-reveal>
+    Achieving real results for <span class="volt">{clientCount}</span> clients
+  </h2>
+  <div class="quotes">
     {
       featured.map(({ name, highlight }, i) => (
-        <figure class={i === 0 ? 'featured' : 'short'} data-reveal>
+        <figure data-reveal style={`--delay: ${i * 90}ms`}>
           <blockquote>“{highlight}”</blockquote>
           <figcaption>{name}</figcaption>
         </figure>
       ))
     }
-    <a class="btn btn-outline" href={site.testimonialsUrl} data-reveal>
-      Read more client stories<span class="arrow" aria-hidden="true">→</span>
-    </a>
   </div>
+  <a class="btn btn-outline" href={site.testimonialsUrl} data-reveal>
+    Read more client stories<span class="arrow" aria-hidden="true">→</span>
+  </a>
 </section>
 
 <style>
   .testimonials {
+    --photo-height: calc(clamp(520px, 44vw, 760px) + var(--section-blend) / 2);
     position: relative;
-    display: grid;
-    align-items: center;
     margin-top: calc(-1 * var(--section-blend));
-    min-height: clamp(660px, 46vw, 1000px);
+    padding: 0 var(--page-edge) 112px;
     overflow: hidden;
   }
 
-  /* Fades in over the coaching section above and out into the page below, and darkens behind the copy. */
+  /* Fades in over the coaching section above and out into the page navy, where the
+     quotes sit, and darkens behind the heading. */
   .photo {
     position: absolute;
-    inset: 0;
+    inset: 0 0 auto;
+    height: var(--photo-height);
     overflow: hidden;
-    --fade-out: 80%;
+    --fade-out: 62%;
     --mask: linear-gradient(to bottom, transparent, #000 var(--section-blend), #000 var(--fade-out), transparent);
     -webkit-mask-image: var(--mask);
     mask-image: var(--mask);
@@ -78,83 +79,77 @@ import { clientCount, featured } from '../data/testimonials';
     object-position: 18% 50%;
   }
 
-  .copy {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 40px;
-    width: min(620px, 50vw - var(--gutter) - 24px);
-    margin-left: calc(50vw + 24px);
-    padding: 112px 0;
-  }
-
   .section-title {
-    font-size: 52px;
+    position: relative;
+    display: flow-root;
+    align-content: center;
+    height: var(--photo-height);
+    margin-left: calc(50vw + 24px - var(--page-edge));
+    font-size: 60px;
     line-height: 1.08;
     letter-spacing: -0.01em;
   }
 
   .volt {
     color: var(--volt);
+    white-space: nowrap;
   }
 
-  figcaption {
-    font-size: 16px;
-    font-weight: 600;
-  }
-
-  .featured {
+  /* Three equal columns. Every name sits on the same line, however long the quote is. */
+  .quotes {
+    position: relative;
     display: grid;
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px;
   }
 
-  .featured blockquote {
-    font-size: 28px;
-    line-height: 1.35;
-  }
-
-  .short {
-    display: grid;
-    gap: 12px;
-    width: 100%;
+  figure {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
     padding-top: 32px;
     border-top: 1px solid var(--line-strong);
   }
 
-  .short blockquote {
-    font-size: 18px;
-    line-height: 1.55;
-    color: var(--text-soft);
+  blockquote {
+    font-size: 21px;
+    line-height: 1.5;
+    text-wrap: pretty;
   }
 
-  @media (max-width: 1240px) {
-    .photo-inner :global(img) {
-      object-position: 26% 50%;
+  figcaption {
+    margin-top: auto;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .btn {
+    margin-top: 56px;
+  }
+
+  @media (max-width: 1100px) {
+    .section-title {
+      font-size: 44px;
     }
 
-    .copy {
+    .quotes {
       gap: 32px;
     }
 
-    .section-title {
-      font-size: 42px;
-    }
-
-    .featured blockquote {
-      font-size: 24px;
+    blockquote {
+      font-size: 18px;
     }
   }
 
-  /* Photo on top, copy below it. */
-  @media (max-width: 1100px) {
+  /* Photo on top, then the heading and the quotes in one column. */
+  @media (max-width: 860px) {
     .testimonials {
-      min-height: 0;
+      --photo-height: min(92vw, 680px);
+      padding-bottom: 72px;
     }
 
     .photo {
-      position: relative;
-      height: min(92vw, 680px);
       --fade-out: 72%;
     }
 
@@ -166,21 +161,28 @@ import { clientCount, featured } from '../data/testimonials';
       object-position: 6% 50%;
     }
 
-    .copy {
-      width: auto;
-      max-width: 640px;
-      margin: 0;
-      padding: 8px var(--gutter) 88px;
-    }
-  }
-
-  @media (max-width: 760px) {
-    .copy {
-      padding-bottom: 72px;
-    }
-
     .section-title {
+      height: auto;
+      margin: calc(var(--photo-height) + 8px) 0 40px;
       font-size: 36px;
+    }
+
+    .quotes {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+
+    figure {
+      gap: 16px;
+      padding-top: 28px;
+    }
+
+    blockquote {
+      font-size: 19px;
+    }
+
+    .btn {
+      margin-top: 44px;
     }
   }
 </style>

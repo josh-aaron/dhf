@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import photo from '../assets/testimonials-pushup.jpg';
-import Avatar from './Avatar.astro';
 import { site } from '../data/site';
 import { clientCount, featured } from '../data/testimonials';
 ---
@@ -24,13 +23,11 @@ import { clientCount, featured } from '../data/testimonials';
   </h2>
   <div class="quotes">
     {
-      featured.map(({ name, highlight, avatar }, i) => (
+      featured.map(({ name, highlight, result }, i) => (
         <figure data-reveal style={`--delay: ${i * 90}ms`}>
+          {result && <h3>{result}</h3>}
           <blockquote>“{highlight}”</blockquote>
-          <figcaption>
-            {avatar && <Avatar hair={avatar} />}
-            {name}
-          </figcaption>
+          <figcaption>{name}</figcaption>
         </figure>
       ))
     }
@@ -110,24 +107,31 @@ import { clientCount, featured } from '../data/testimonials';
   figure {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 20px;
     padding: 32px;
     border-radius: 14px;
     background: var(--navy-raised);
     box-shadow: inset 0 0 0 1px var(--line);
   }
 
+  h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 46px;
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+
   blockquote {
-    font-size: 21px;
+    font-size: 19px;
     line-height: 1.5;
+    color: var(--text-soft);
     text-wrap: pretty;
   }
 
   figcaption {
-    display: flex;
-    align-items: center;
-    gap: 14px;
     margin-top: auto;
+    padding-top: 12px;
     font-size: 16px;
     font-weight: 600;
   }
@@ -149,8 +153,12 @@ import { clientCount, featured } from '../data/testimonials';
       padding: 24px;
     }
 
+    h3 {
+      font-size: 36px;
+    }
+
     blockquote {
-      font-size: 18px;
+      font-size: 17px;
     }
   }
 
@@ -184,11 +192,15 @@ import { clientCount, featured } from '../data/testimonials';
     }
 
     figure {
-      gap: 20px;
+      gap: 16px;
+    }
+
+    h3 {
+      font-size: 40px;
     }
 
     blockquote {
-      font-size: 19px;
+      font-size: 18px;
     }
 
     .btn {

@@ -137,17 +137,19 @@ import { site } from '../data/site';
     display: none;
   }
 
-  /* Photo on top, with the card overlapping its faded edge. */
+  /* Card first, then the whole photo below it, fading into the footer. */
   @media (max-width: 860px) {
     .guide {
       min-height: 0;
-      padding: min(80vw, 600px) var(--page-edge) 72px;
+      padding: 0;
     }
 
     .photo {
-      --mask: linear-gradient(to bottom, transparent, #000 18%, #000 72%, transparent);
-      inset: 0 0 auto;
-      height: min(92vw, 690px);
+      --mask: linear-gradient(to bottom, transparent, #000 24%, #000 80%, transparent);
+      position: relative;
+      inset: auto;
+      order: 1;
+      height: min(84vw, 620px);
     }
 
     .photo-inner :global(img) {
@@ -155,7 +157,8 @@ import { site } from '../data/site';
     }
 
     .card {
-      width: 100%;
+      width: auto;
+      margin: 0 var(--page-edge);
       padding: 40px 28px;
     }
 

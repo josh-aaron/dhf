@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import photo from '../assets/testimonials-pushup.jpg';
+import Avatar from './Avatar.astro';
 import { site } from '../data/site';
 import { clientCount, featured } from '../data/testimonials';
 ---
@@ -23,10 +24,13 @@ import { clientCount, featured } from '../data/testimonials';
   </h2>
   <div class="quotes">
     {
-      featured.map(({ name, highlight }, i) => (
+      featured.map(({ name, highlight, avatar }, i) => (
         <figure data-reveal style={`--delay: ${i * 90}ms`}>
           <blockquote>“{highlight}”</blockquote>
-          <figcaption>{name}</figcaption>
+          <figcaption>
+            {avatar && <Avatar hair={avatar} />}
+            {name}
+          </figcaption>
         </figure>
       ))
     }
@@ -120,10 +124,12 @@ import { clientCount, featured } from '../data/testimonials';
   }
 
   figcaption {
+    display: flex;
+    align-items: center;
+    gap: 14px;
     margin-top: auto;
     font-size: 16px;
     font-weight: 600;
-    color: var(--text-muted);
   }
 
   .btn {

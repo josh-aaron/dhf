@@ -4,6 +4,8 @@
 // page, and it is the quote shown on the home page for the clients in `featured`.
 export interface Testimonial {
   name: string;
+  /** The drawn avatar on the home page card. Only needed for the clients in `featured`. */
+  avatar?: 'long' | 'short';
   highlight: string;
   paragraphs: string[];
 }
@@ -13,6 +15,7 @@ export const clientCount = 'over 200';
 export const testimonials: Testimonial[] = [
   {
     name: 'CJ V.',
+    avatar: 'short',
     highlight:
       'Almost two years later, I’ve lost 40 lbs and dropped from a 36" pant size to a 30". At 50, I never imagined that was possible!',
     paragraphs: [
@@ -25,6 +28,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: 'Madison G.',
+    avatar: 'long',
     highlight:
       'The transformation has been so much more than physical and I started believing in what my body was capable of rather than focusing on what was holding me back.',
     paragraphs: [
@@ -36,6 +40,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: 'Alex M.',
+    avatar: 'short',
     highlight:
       'In the year and a half that we’ve worked together, I’ve gained 15+ pounds of muscle, grown considerably stronger, and developed a much deeper understanding of fitness.',
     paragraphs: [

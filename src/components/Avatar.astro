@@ -1,0 +1,34 @@
+---
+// An illustrated stand-in for a client photo. It is deliberately a drawing: a stock photo of
+// someone else beside a real client's name and words would mislead visitors.
+interface Props {
+  hair: 'long' | 'short';
+}
+
+const { hair } = Astro.props;
+---
+
+<svg viewBox="0 0 48 48" aria-hidden="true">
+  <rect width="48" height="48" fill="#2b4a75"></rect>
+  {hair === 'long' && <path fill="#0b1422" d="M24 7.5c-7 0-10.8 4.9-10.8 11.6 0 6.6-.6 11.4-2.7 15.4h27c-2.1-4-2.7-8.8-2.7-15.400C34.8 12.4 31 7.5 24 7.500Z" />}
+  <path fill="#7fa9dc" d="M7 48c.6-8.2 6.2-12.5 13-13.300h8c6.8.8 12.4 5.1 13 13.300Z"></path>
+  <path fill="#b3c4d8" d="M20 28h8v7.200a4 4 0 0 1-8 0Z"></path>
+  <ellipse cx="24" cy="21.5" rx="7.6" ry="9.3" fill="#dbe5f0"></ellipse>
+  {
+    hair === 'long' ? (
+      <path fill="#0b1422" d="M15.8 22.500C15.6 14 19 9.5 24 9.500s8.4 4.5 8.2 13c-1.5-2.6-2.4-4.7-3-7.3-3 2.7-8.5 3.4-11.1 3.5-.9 1.1-1.7 2.3-2.3 3.800Z" />
+    ) : (
+      <path fill="#0b1422" d="M16 21.500c-1.3-7.6 2.1-12.8 8.3-12.8 5.9 0 9.2 4.8 7.7 12.8-.7-1.7-1.2-3.1-1.5-4.8-3.7.5-8.3.2-11.6-1.3-.9 1.9-2.1 3.9-2.9 6.100Z" />
+    )
+  }
+</svg>
+
+<style>
+  svg {
+    display: block;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+  }
+</style>

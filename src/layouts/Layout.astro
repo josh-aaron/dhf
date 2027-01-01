@@ -20,7 +20,7 @@ const { title, description = site.description } = Astro.props;
 // Only the real domain should show up in search, not a test address.
 const noindex = Astro.props.noindex || Astro.site?.hostname !== 'dylanholveyfitness.com';
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const socialImage = new URL(`${home}og.jpg`, Astro.site);
+const socialImage = new URL(`${home}share-preview.jpg`, Astro.site);
 
 // Tells search engines who the site belongs to. Only facts already on the page.
 const structuredData = JSON.stringify({

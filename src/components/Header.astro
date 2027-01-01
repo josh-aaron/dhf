@@ -8,7 +8,6 @@ import { home, nav, site } from '../data/site';
     <nav class="links" aria-label="Main">
       {nav.map((item) => <a href={item.href}>{item.label}</a>)}
     </nav>
-    <a class="btn btn-volt apply" href={site.applyUrl}>Apply</a>
     <button
       class="menu-button"
       type="button"
@@ -84,7 +83,7 @@ import { home, nav, site } from '../data/site';
     display: flex;
     align-items: center;
     min-height: 68px;
-    padding: 0 14px 0 28px;
+    padding: 0 28px;
   }
 
   .logo {
@@ -99,7 +98,6 @@ import { home, nav, site } from '../data/site';
   .links {
     display: flex;
     gap: 32px;
-    margin-right: 32px;
     font-size: 15px;
     color: var(--text-soft);
   }
@@ -113,22 +111,20 @@ import { home, nav, site } from '../data/site';
     color: var(--text);
   }
 
-  .apply {
-    height: 44px;
-    padding: 0 20px;
-    font-size: 15px;
-  }
-
   .menu-button {
     display: none;
     position: relative;
     width: 44px;
     height: 44px;
-    margin-left: 6px;
     padding: 0;
     border: 0;
     background: none;
     cursor: pointer;
+  }
+
+  .menu-button:focus-visible {
+    outline-offset: -4px;
+    border-radius: 10px;
   }
 
   .menu-button span {
@@ -176,7 +172,7 @@ import { home, nav, site } from '../data/site';
   .panel nav {
     min-height: 0;
     overflow: hidden;
-    padding: 0 18px;
+    padding: 0 calc(var(--gutter) - 12px);
   }
 
   .panel a {
@@ -192,16 +188,25 @@ import { home, nav, site } from '../data/site';
     visibility: visible;
   }
 
-  @media (max-width: 860px) {
+  /* The logo and the last link or menu icon stay in line with the page content. */
+  @media (max-width: 1100px) {
     .site-header {
-      top: 12px;
       left: 12px;
       right: 12px;
     }
 
     .bar {
+      padding: 0 calc(var(--gutter) - 12px);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .site-header {
+      top: 12px;
+    }
+
+    .bar {
       min-height: 60px;
-      padding: 0 8px 0 18px;
     }
 
     .logo {
@@ -212,8 +217,10 @@ import { home, nav, site } from '../data/site';
       display: none;
     }
 
+    /* The icon is 13px narrower than its tap area on each side. */
     .menu-button {
       display: block;
+      margin-right: -13px;
     }
 
     .panel {
@@ -224,10 +231,6 @@ import { home, nav, site } from '../data/site';
   @media (max-width: 350px) {
     .logo {
       font-size: 19px;
-    }
-
-    .apply {
-      padding: 0 14px;
     }
   }
 </style>

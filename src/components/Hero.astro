@@ -63,7 +63,8 @@ const Followers = site.instagramUrl ? 'a' : 'p';
   .hero {
     position: relative;
     /* Capped by width too, so the photo never grows into the copy. */
-    height: max(680px, min(100svh, 64vw));
+    --height: max(680px, min(100svh, 64vw));
+    height: var(--height);
     overflow: hidden;
   }
 
@@ -87,10 +88,11 @@ const Followers = site.instagramUrl ? 'a' : 'p';
     object-position: right top;
   }
 
-  /* Keeps Dylan's head clear of the menu bar. */
+  /* Keeps Dylan's head clear of the menu bar: his hair starts 8.5% down the photo. */
   .portrait {
-    top: 12px;
-    bottom: -12px;
+    --drop: max(12px, calc(90px - var(--height) * 0.085));
+    top: var(--drop);
+    bottom: calc(var(--drop) * -1);
   }
 
   .portrait :global(img) {
@@ -185,57 +187,63 @@ const Followers = site.instagramUrl ? 'a' : 'p';
     }
   }
 
-  /* Tablets and phones: photo on top, copy below it. */
+  /* Tablets and phones: the hero fills the visible screen, with the copy at the bottom
+     over the lower part of the photo, so the buttons show without scrolling. */
   @media (max-width: 1000px) {
     .hero {
+      --portrait: clamp(390px, 70svh, 800px);
+      display: flex;
+      align-items: flex-end;
       height: auto;
-      padding-bottom: 72px;
+      min-height: min(100svh, 1100px);
+      /* Keeps Dylan's face above the copy on very short screens. */
+      padding: 196px var(--gutter) 40px;
     }
 
-    .media {
-      inset: 0 0 auto;
-      height: 680px;
-    }
-
-    /* Blends the photo into the copy below it. */
-    .media::after {
-      content: '';
-      position: absolute;
-      inset: auto 0 0;
-      height: 11%;
-      background: linear-gradient(to bottom, rgba(15, 26, 43, 0), var(--navy));
+    /* The offset puts the top of Dylan's hair just under the menu bar. */
+    .portrait {
+      top: calc(80px - var(--portrait) * 0.085);
+      bottom: auto;
+      height: var(--portrait);
+      -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+      mask-image: linear-gradient(to bottom, #000 70%, transparent);
     }
 
     .copy {
       position: relative;
+      isolation: isolate;
       left: auto;
       top: auto;
       transform: none;
-      margin: 664px var(--gutter) 0;
+    }
+
+    /* Darkens the photo behind the copy. */
+    .copy::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: -80px -100vw -40px;
+      background: linear-gradient(
+        to bottom,
+        rgba(15, 26, 43, 0),
+        rgba(15, 26, 43, 0.58) 80px,
+        rgba(15, 26, 43, 0.94) 200px,
+        var(--navy) 270px
+      );
     }
   }
 
   @media (max-width: 760px) {
     .hero {
-      padding-bottom: 64px;
-    }
-
-    .media {
-      height: 500px;
-    }
-
-    .portrait {
-      top: 32px;
-      bottom: 0;
-    }
-
-    .media::after {
-      height: 7%;
+      padding-bottom: 28px;
     }
 
     .copy {
-      margin: 498px var(--gutter) 0;
-      gap: 20px;
+      gap: 16px;
+    }
+
+    .copy::before {
+      bottom: -28px;
     }
 
     h1 {
@@ -243,7 +251,56 @@ const Followers = site.instagramUrl ? 'a' : 'p';
     }
 
     .lead {
-      font-size: 19px;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    .actions {
+      padding-top: 4px;
+    }
+  }
+
+  /* Side by side where both fit, so the hero stays short. */
+  @media (min-width: 375px) and (max-width: 480px) {
+    .actions {
+      flex-wrap: nowrap;
+      gap: 10px;
+    }
+
+    .actions .btn {
+      padding: 0 12px;
+      font-size: 15px;
+    }
+  }
+
+  /* Phones held sideways: copy on the left, Dylan on the right. */
+  @media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+    .hero {
+      --portrait: max(100svh, 340px);
+      padding-top: 88px;
+      padding-bottom: 20px;
+    }
+
+    .copy {
+      gap: 12px;
+      max-width: 430px;
+    }
+
+    .copy::before {
+      content: none;
+    }
+
+    h1 {
+      font-size: 56px;
+    }
+
+    .lead {
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    .actions {
+      padding-top: 0;
     }
   }
 </style>

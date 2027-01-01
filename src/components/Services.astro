@@ -36,34 +36,13 @@ const icons = import.meta.glob<string>('../icons/*.svg', {
 
 <style>
   .services {
-    --fade: 310px;
-    --dusk: 32 71 98;
-    position: relative;
-    padding: 112px var(--page-edge) 80px;
+    --phone-width: 336px;
+    /* Shows the top of the phone and cuts it off at the section's edge, below its last row. */
+    --phone-shown: calc(var(--phone-width) * 1.5);
+    padding: 112px var(--page-edge) 0;
     overflow: hidden;
-    background: linear-gradient(
-      to bottom,
-      #ffffff 30%,
-      #cfdae7 calc(100% - var(--fade))
-    );
+    background: #ffffff;
     color: var(--navy);
-  }
-
-  /* Darkens the end of the section, phone included, into the navy section that follows. */
-  .services::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: var(--fade);
-    background: linear-gradient(
-      to bottom,
-      rgb(var(--dusk) / 0),
-      rgb(var(--dusk) / 0.14) 22%,
-      rgb(var(--dusk) / 0.5) 46%,
-      rgb(24 50 73 / 0.88) 68%,
-      var(--navy) 90%
-    );
-    pointer-events: none;
   }
 
   .intro {
@@ -100,12 +79,11 @@ const icons = import.meta.glob<string>('../icons/*.svg', {
 
   .stage {
     position: relative;
-    height: 610px;
+    height: var(--phone-shown);
     margin-top: 72px;
   }
 
   .phone {
-    --phone-width: 336px;
     position: absolute;
     top: 0;
     left: 50%;
@@ -169,6 +147,7 @@ const icons = import.meta.glob<string>('../icons/*.svg', {
   /* Services in a 2 by 2 grid, with the phone below them. */
   @media (max-width: 860px) {
     .services {
+      --phone-width: min(300px, 76vw);
       padding-top: 80px;
     }
 
@@ -205,11 +184,10 @@ const icons = import.meta.glob<string>('../icons/*.svg', {
     }
 
     .phone {
-      --phone-width: min(300px, 76vw);
       position: static;
       display: flex;
       justify-content: center;
-      height: calc(var(--phone-width) * 1.63);
+      height: var(--phone-shown);
       margin-top: 56px;
       transform: none;
     }

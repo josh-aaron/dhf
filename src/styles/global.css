@@ -5,8 +5,10 @@
   --line: #24395a;
   --line-strong: #3a5274;
   --text: #ffffff;
-  --text-soft: #c9d2de;
-  --text-muted: #b7c2d2;
+  --text-soft: #e6ebf2;
+  --text-muted: #d3dbe6;
+  --text-faint: #b7c2d2;
+  --text-on-white: #2c3a50;
   --volt: #d4ff3a;
   --display: 'Bebas Neue', 'Arial Narrow', sans-serif;
   --body: 'Barlow', system-ui, sans-serif;

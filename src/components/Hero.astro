@@ -230,6 +230,19 @@ import { site } from '../data/site';
     }
   }
 
+  /* Small phones: the name sits higher, over Dylan's bare arms, so the photo is darker
+     behind the copy. It follows the copy, wherever the name lands. */
+  @media (max-width: 374px), (max-width: 480px) and (max-height: 620px) {
+    .copy::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: -56px calc(var(--gutter) * -1) -28px;
+      background: linear-gradient(transparent, rgba(11, 19, 33, 0.72) 72px, rgba(15, 26, 43, 0.8));
+      pointer-events: none;
+    }
+  }
+
   /* Side by side where both fit, so the hero stays short. */
   @media (min-width: 375px) and (max-width: 480px) {
     .actions {

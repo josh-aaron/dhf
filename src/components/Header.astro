@@ -72,8 +72,13 @@ import { home, nav, site } from '../data/site';
     transition: background-color 0.3s;
   }
 
+  /* Translucent, but dark enough that white text reads clearly over the white section. */
   .site-header.is-scrolled {
-    background: rgba(15, 26, 43, 0.9);
+    background: rgba(15, 26, 43, 0.75);
+  }
+
+  .is-scrolled .links {
+    color: var(--text);
   }
 
   .site-header.is-open {

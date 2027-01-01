@@ -88,8 +88,10 @@ import { site } from '../data/site';
       /* Just big enough to cover the frame: 110% of its height at the photo's 2.38:1 shape. */
       --width: max(100cqw, 262cqh);
       --left: calc(var(--page-edge) - var(--width) * 0.07);
-      /* On wide screens the photo starts inside the screen edge, so that side fades in. */
+      /* On wide screens the photo starts inside the screen edge, so that side fades in and
+         the right side fades out to match, the same distance from its edge. */
       --fade: clamp(0px, var(--left) * 2, var(--width) * 0.07);
+      --end: calc(100cqw - var(--left) * 2);
       position: absolute;
       left: var(--left);
       width: var(--width);
@@ -100,7 +102,12 @@ import { site } from '../data/site';
         rgb(0 0 0 / 0.15) calc(var(--fade) * 0.25),
         rgb(0 0 0 / 0.5) calc(var(--fade) * 0.5),
         rgb(0 0 0 / 0.85) calc(var(--fade) * 0.75),
-        #000 var(--fade)
+        #000 var(--fade),
+        #000 calc(var(--end) - var(--fade)),
+        rgb(0 0 0 / 0.85) calc(var(--end) - var(--fade) * 0.75),
+        rgb(0 0 0 / 0.5) calc(var(--end) - var(--fade) * 0.5),
+        rgb(0 0 0 / 0.15) calc(var(--end) - var(--fade) * 0.25),
+        transparent var(--end)
       );
       -webkit-mask-image: var(--mask);
       mask-image: var(--mask);

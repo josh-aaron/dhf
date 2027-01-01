@@ -20,7 +20,8 @@ Every push to `main` is built and put on GitHub Pages at <https://josh-aaron.git
 
 ## Where things are
 
-- `src/data/site.ts`: links, testimonials, services copy and every placeholder
+- `src/data/site.ts`: links, services copy and every placeholder
+- `src/data/testimonials.ts`: the client quotes, and which ones the home page features
 - `src/components/`: one file per page section, with its own styles
 - `src/styles/global.css`: colors, fonts, buttons and the reveal animation
 - `src/scripts/motion.ts`: scroll reveals and parallax (off when a visitor prefers reduced motion)
@@ -29,12 +30,10 @@ Every push to `main` is built and put on GitHub Pages at <https://josh-aaron.git
 
 All of these are in `src/data/site.ts`:
 
-- [ ] Real client quotes, names, results and the client count (anything in `[brackets]`)
 - [ ] `coaching`: the app screen in "Everything you need to succeed" is Trainerize's own marketing image. Get their OK to use it, or replace it with a screenshot from Dylan's account
 - [ ] `coaching.lead`: confirm with Dylan that support is one-on-one
 - [ ] `signupAction`: form endpoint from Dylan's email tool. Until it is set, the form tells visitors nothing was sent
 - [ ] `instagramUrl`: Dylan's profile link
-- [ ] `testimonialsUrl`: once the Testimonials page exists, this turns on "Read more client stories"
 - [ ] `coachingUrl`, `aboutUrl`, `blogUrl`: these point at the current WordPress site. Build the new pages before moving the domain, or these links will break
 
 ## App screen and icons

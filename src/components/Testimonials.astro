@@ -1,9 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import photo from '../assets/testimonials-pushup.jpg';
-import { site, testimonials } from '../data/site';
-
-const { clientCount, featured, short } = testimonials;
+import { site } from '../data/site';
+import { clientCount, featured } from '../data/testimonials';
 ---
 
 <section class="testimonials" id="testimonials" aria-labelledby="testimonials-title">
@@ -21,24 +20,19 @@ const { clientCount, featured, short } = testimonials;
   </div>
   <div class="copy">
     <h2 class="section-title" id="testimonials-title" data-reveal>
-      Achieving <span class="volt">real</span> results for [<span class="volt">{clientCount}</span>] clients
+      Achieving <span class="volt">real</span> results for <span class="volt">{clientCount}</span> clients
     </h2>
-    <figure class="featured" data-reveal>
-      <blockquote>“{featured.quote}”</blockquote>
-      <figcaption><strong>{featured.name}</strong><span>{featured.result}</span></figcaption>
-    </figure>
-    <figure class="short" data-reveal>
-      <blockquote>“{short.quote}”</blockquote>
-      <figcaption><strong>{short.name}</strong><span>{short.result}</span></figcaption>
-    </figure>
     {
-      site.testimonialsUrl && (
-        <a class="more" href={site.testimonialsUrl} data-reveal>
-          Read more client stories
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
-      )
+      featured.map(({ name, highlight }, i) => (
+        <figure class={i === 0 ? 'featured' : 'short'} data-reveal>
+          <blockquote>“{highlight}”</blockquote>
+          <figcaption>{name}</figcaption>
+        </figure>
+      ))
     }
+    <a class="btn btn-outline" href={site.testimonialsUrl} data-reveal>
+      Read more client stories<span class="arrow" aria-hidden="true">→</span>
+    </a>
   </div>
 </section>
 
@@ -106,16 +100,8 @@ const { clientCount, featured, short } = testimonials;
   }
 
   figcaption {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 12px;
     font-size: 16px;
-    color: var(--text-muted);
-  }
-
-  figcaption strong {
     font-weight: 600;
-    color: var(--text);
   }
 
   .featured {
@@ -140,14 +126,6 @@ const { clientCount, featured, short } = testimonials;
     font-size: 18px;
     line-height: 1.55;
     color: var(--text-soft);
-  }
-
-  .more {
-    display: inline-flex;
-    gap: 8px;
-    padding: 8px 0 4px;
-    border-bottom: 1px solid var(--line-strong);
-    font-weight: 600;
   }
 
   @media (max-width: 1240px) {

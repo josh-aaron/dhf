@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
-import { home } from '../data/site';
+import { home, site as links } from '../data/site';
 
 // Add each new page's path here when it is built.
-const paths = [home];
+const paths = [home, links.testimonialsUrl];
 
 export const GET: APIRoute = ({ site }) => {
   const urls = paths.map((path) => `  <url><loc>${new URL(path, site)}</loc></url>`);

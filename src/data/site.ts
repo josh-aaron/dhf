@@ -20,8 +20,7 @@ export const site = {
   aboutUrl: `${currentSite}/about-me/`,
   blogUrl: `${currentSite}/blog/`,
 
-  // TODO: add when the Testimonials page exists. Shows "Read more client stories".
-  testimonialsUrl: '',
+  testimonialsUrl: `${home}testimonials/`,
 
   // TODO: add Dylan's profile URL. Links the follower count and adds a footer link.
   instagramUrl: '',
@@ -35,26 +34,10 @@ export const site = {
 
 export const nav = [
   { label: 'Coaching', href: `${home}#services` },
-  { label: 'Testimonials', href: `${home}#testimonials` },
+  { label: 'Testimonials', href: site.testimonialsUrl },
   { label: 'About', href: site.aboutUrl },
   { label: 'Blog', href: site.blogUrl },
 ];
-
-// TODO: placeholders. Replace with real client quotes and numbers before launch.
-export const testimonials = {
-  clientCount: 'xx',
-  featured: {
-    quote:
-      '[Featured client quote in their own words, one or two sentences about what changed.]',
-    name: '[First name], [age]',
-    result: '[Down 22 lb] in [16] weeks',
-  },
-  short: {
-    quote: '[Short client quote about the plan fitting their schedule.]',
-    name: '[First name]',
-    result: '[Result, e.g. first pull-up]',
-  },
-};
 
 export const coaching = {
   heading: 'Everything you need to succeed',

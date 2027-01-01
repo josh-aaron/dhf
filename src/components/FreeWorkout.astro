@@ -1,8 +1,22 @@
 ---
+import { Image } from 'astro:assets';
+import photo from '../assets/pushup.jpg';
 import { site } from '../data/site';
 ---
 
 <section class="guide" id="guide" aria-labelledby="guide-title">
+  <div class="photo">
+    <div class="photo-inner" data-parallax="-0.03" data-parallax-center>
+      <Image
+        src={photo}
+        alt="Woman holding a push-up on two dumbbells in a dark gym"
+        widths={[960, 1440, 1934]}
+        sizes="(max-width: 860px) 255vw, 130vw"
+        format="webp"
+        quality={80}
+      />
+    </div>
+  </div>
   <div class="card" data-reveal>
     <h2 id="guide-title">Get two free workouts</h2>
     <p>Full beginner sessions you can start this week, sent to your inbox.</p>
@@ -29,13 +43,42 @@ import { site } from '../data/site';
 
 <style>
   .guide {
-    padding: 112px var(--gutter);
-    background: var(--navy-raised);
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: clamp(640px, 46vw, 900px);
+    padding: 112px var(--page-edge);
+    overflow: hidden;
+  }
+
+  /* Fades out of the section above and into the footer. */
+  .photo {
+    --mask: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    -webkit-mask-image: var(--mask);
+    mask-image: var(--mask);
+  }
+
+  /* Taller than its frame, so the parallax drift never shows an edge. */
+  .photo-inner {
+    position: absolute;
+    inset: -5% 0;
+    will-change: transform;
+  }
+
+  .photo-inner :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 18% 50%;
   }
 
   .card {
-    max-width: 640px;
-    margin: 0 auto;
+    position: relative;
+    width: min(560px, 44vw);
+    margin-left: auto;
     padding: 56px;
     border-radius: 16px;
     background: #ffffff;
@@ -94,12 +137,25 @@ import { site } from '../data/site';
     display: none;
   }
 
-  @media (max-width: 760px) {
+  /* Photo on top, with the card overlapping its faded edge. */
+  @media (max-width: 860px) {
     .guide {
-      padding: 72px var(--gutter);
+      min-height: 0;
+      padding: min(80vw, 600px) var(--page-edge) 72px;
+    }
+
+    .photo {
+      --mask: linear-gradient(to bottom, transparent, #000 18%, #000 72%, transparent);
+      inset: 0 0 auto;
+      height: min(92vw, 690px);
+    }
+
+    .photo-inner :global(img) {
+      object-position: 6% 50%;
     }
 
     .card {
+      width: 100%;
       padding: 40px 28px;
     }
 

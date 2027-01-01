@@ -1,23 +1,9 @@
 ---
-import { Image } from 'astro:assets';
-import photo from '../assets/testimonials-pushup.jpg';
 import { site } from '../data/site';
 import { clientCount, featured } from '../data/testimonials';
 ---
 
 <section class="testimonials" id="testimonials" aria-labelledby="testimonials-title">
-  <div class="photo">
-    <div class="photo-inner" data-parallax="-0.03" data-parallax-center>
-      <Image
-        src={photo}
-        alt="Woman holding a push-up on two dumbbells in a dark gym"
-        widths={[960, 1440, 1934]}
-        sizes="(max-width: 1100px) 255vw, 130vw"
-        format="webp"
-        quality={80}
-      />
-    </div>
-  </div>
   <h2 class="section-title" id="testimonials-title" data-reveal>
     Achieving real results for <span class="volt">{clientCount}</span> clients
   </h2>
@@ -39,56 +25,18 @@ import { clientCount, featured } from '../data/testimonials';
 
 <style>
   .testimonials {
-    --photo-height: calc(clamp(520px, 44vw, 760px) + var(--section-blend) / 2);
-    position: relative;
-    margin-top: calc(-1 * var(--section-blend));
-    padding: 0 var(--page-edge) 112px;
-    overflow: hidden;
-  }
-
-  /* Fades in over the coaching section above and out into the page navy, where the
-     quotes sit, and darkens behind the heading. */
-  .photo {
-    position: absolute;
-    inset: 0 0 auto;
-    height: var(--photo-height);
-    overflow: hidden;
-    --fade-out: 62%;
-    --mask: linear-gradient(to bottom, transparent, #000 var(--section-blend), #000 var(--fade-out), transparent);
-    -webkit-mask-image: var(--mask);
-    mask-image: var(--mask);
-  }
-
-  .photo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to right, transparent 34%, rgba(11, 20, 34, 0.8) 62%);
-  }
-
-  /* Taller than its frame, so the parallax drift never shows an edge. */
-  .photo-inner {
-    position: absolute;
-    inset: -5% 0;
-    will-change: transform;
-  }
-
-  .photo-inner :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 18% 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 72px var(--page-edge) 112px;
   }
 
   .section-title {
-    position: relative;
-    display: flow-root;
-    align-content: center;
-    height: var(--photo-height);
-    margin-left: calc(50vw + 24px - var(--page-edge));
-    font-size: 60px;
+    margin-bottom: 56px;
+    font-size: 56px;
     line-height: 1.08;
     letter-spacing: -0.01em;
+    text-align: center;
   }
 
   .volt {
@@ -98,8 +46,8 @@ import { clientCount, featured } from '../data/testimonials';
 
   /* Three equal cards. Every name sits on the same line, however long the quote is. */
   .quotes {
-    position: relative;
     display: grid;
+    width: 100%;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
   }
@@ -154,7 +102,7 @@ import { clientCount, featured } from '../data/testimonials';
     }
 
     h3 {
-      font-size: 36px;
+      font-size: clamp(28px, 3.3vw, 36px);
     }
 
     blockquote {
@@ -162,28 +110,13 @@ import { clientCount, featured } from '../data/testimonials';
     }
   }
 
-  /* Photo on top, then the heading and the quotes in one column. */
   @media (max-width: 860px) {
     .testimonials {
-      --photo-height: min(92vw, 680px);
-      padding-bottom: 72px;
-    }
-
-    .photo {
-      --fade-out: 72%;
-    }
-
-    .photo::after {
-      content: none;
-    }
-
-    .photo-inner :global(img) {
-      object-position: 6% 50%;
+      padding: 48px var(--page-edge) 72px;
     }
 
     .section-title {
-      height: auto;
-      margin: calc(var(--photo-height) + 8px) 0 40px;
+      margin-bottom: 40px;
       font-size: 36px;
     }
 

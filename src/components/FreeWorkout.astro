@@ -37,8 +37,10 @@ import { site } from '../data/site';
   if (!form.hasAttribute('action')) {
     form.addEventListener('submit', (event) => {
       event.preventDefault();
-      form.querySelector('[data-status]')!.textContent =
-        "Signups aren't open yet, so nothing was sent. Please check back soon.";
+      const status = form.querySelector('[data-status]')!;
+      status.textContent = "Signups aren't open yet, so nothing was sent. Please check back soon.";
+      // Keeps the message clear of the phone Apply bar (scroll-padding-bottom in global.css).
+      status.scrollIntoView({ block: 'nearest' });
     });
   }
 </script>
@@ -168,6 +170,7 @@ import { site } from '../data/site';
   }
 
   .status {
+    scroll-margin-bottom: 16px;
     font-size: 15px;
     line-height: 1.5;
     color: var(--text-on-white);

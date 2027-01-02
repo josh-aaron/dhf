@@ -41,9 +41,19 @@ import { home, nav, site } from '../data/site';
   header.querySelector('.panel')!.addEventListener('click', (event) => {
     if ((event.target as HTMLElement).closest('a')) setOpen(false);
   });
-  document.addEventListener('click', (event) => {
-    if (isOpen() && !header.contains(event.target as Node)) setOpen(false);
-  });
+  // A tap outside the open menu only closes it: capturing it here keeps it from also pressing
+  // a link or button underneath. Keyboard clicks (detail 0) still go through.
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (!isOpen() || header.contains(event.target as Node)) return;
+      setOpen(false);
+      if (event.detail === 0 || !button.offsetWidth) return;
+      event.preventDefault();
+      event.stopPropagation();
+    },
+    true,
+  );
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || !isOpen()) return;
     setOpen(false);
@@ -238,6 +248,14 @@ import { home, nav, site } from '../data/site';
 
     .panel {
       display: grid;
+    }
+  }
+
+  /* Phones held sideways are too short for the Apply bar, so the button goes up here. */
+  @media (max-width: 860px) and (max-height: 500px) and (orientation: landscape) {
+    .apply {
+      display: inline-flex;
+      margin-right: 12px;
     }
   }
 

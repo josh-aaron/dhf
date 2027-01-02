@@ -6,6 +6,7 @@ import { site } from '../data/site';
 
 // Back to front: the lit stage, Dylan, a fade into the page color, the copy.
 // On phones and tablets the copy moves to the bottom, over the lower part of the photo.
+// Dylan's `sizes` follow the photo's height in the styles below (it is 0.642 as wide as tall).
 ---
 
 <section class="hero" id="top" data-hero>
@@ -27,7 +28,7 @@ import { site } from '../data/site';
       src={dylan}
       alt="Dylan Holvey smiling in a black sleeveless training top"
       widths={[430, 645, 860]}
-      sizes="(max-width: 1000px) 375px, 38vw"
+      sizes="(max-width: 1000px) clamp(231px, 41.1vh, 475px), max(437px, min(64.2vh, 41.1vw))"
       format="webp"
       quality={84}
       loading="eager"

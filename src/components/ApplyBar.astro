@@ -109,9 +109,32 @@ import { site } from '../data/site';
       if (el !== source) observer.observe(el);
     });
 
-    // Out of the way while the on-screen keyboard is open.
+    // Out of the way while the on-screen keyboard is open. Closing the keyboard can leave the
+    // field focused, so the visible height also decides: 120px is more than a phone's toolbars
+    // change it and less than any keyboard.
+    const view = window.visualViewport;
+    const visibleHeight = () => (view ? view.height * view.scale : window.innerHeight);
+    let low = 0;
+    let high = 0;
     document.addEventListener('focusin', (event) => {
       typing = event.target instanceof HTMLInputElement;
+      low = visibleHeight();
+      update();
+    });
+    view?.addEventListener('resize', () => {
+      if (!(document.activeElement instanceof HTMLInputElement)) return;
+      const height = visibleHeight();
+      if (typing) {
+        low = Math.min(low, height);
+        if (height <= low + 120) return;
+        typing = false;
+        high = height;
+      } else {
+        high = Math.max(high, height);
+        if (height >= high - 120) return;
+        typing = true;
+        low = height;
+      }
       update();
     });
     document.addEventListener('focusout', () => {

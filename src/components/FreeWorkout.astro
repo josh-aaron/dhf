@@ -37,6 +37,8 @@ import { site } from '../data/site';
   if (!form.hasAttribute('action')) {
     form.addEventListener('submit', (event) => {
       event.preventDefault();
+      // Closes the phone keyboard, which would cover the message.
+      form.querySelector('input')!.blur();
       const status = form.querySelector('[data-status]')!;
       status.textContent = "Signups aren't open yet, so nothing was sent. Please check back soon.";
       // Keeps the message clear of the phone Apply bar (scroll-padding-bottom in global.css).
